@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 
 const productsByBrand = {
    ASHCROFT: [
@@ -70,6 +70,25 @@ const brands = Object.keys(productsByBrand);
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [selectedBrand, setSelectedBrand] = useState("ASHCROFT");
+  const [productosMenuOpen, setProductosMenuOpen] = useState(false);
+  const productosMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+  const cerrarMenu = (event: PointerEvent) => {
+    if (
+      productosMenuRef.current &&
+      !productosMenuRef.current.contains(event.target as Node)
+    ) {
+      setProductosMenuOpen(false);
+    }
+  };
+
+  document.addEventListener("pointerdown", cerrarMenu);
+
+  return () => {
+    document.removeEventListener("pointerdown", cerrarMenu);
+  };
+}, []);
 
   return (
     <main className="min-h-screen bg-white text-slate-900">
@@ -144,7 +163,7 @@ export default function Home() {
             {/* NOSOTROS */}
 
             <a
-              href="/#nosotros"
+              href="/nosotros"
               className="font-semibold transition hover:text-blue-600"
             >
               NOSOTROS
@@ -155,54 +174,55 @@ export default function Home() {
             {/* PRODUCTOS */}
             {/* ================================================= */}
 
-            <div className="group relative">
+            <div
+  ref={productosMenuRef}
+  className="group relative"
+>
 
-              <button
-                type="button"
-                className="
-                  flex
-                  items-center
-                  gap-2
-                  font-semibold
-                  transition
-                  hover:text-blue-600
-                "
-              >
-
-                PRODUCTOS
-
-                <span className="text-xs">
-                  ▼
-                </span>
-
-              </button>
+           <button
+  type="button"
+  onClick={() => setProductosMenuOpen(!productosMenuOpen)}
+  className="
+    flex
+    items-center
+    gap-2
+    font-semibold
+    transition
+    hover:text-blue-600
+  "
+>
+  PRODUCTOS
+  <span className="text-xs">▼</span>
+</button>
 
 
               {/* MEGA MENU */}
 
               <div
-                className="
-                  invisible
-                  absolute
-                  left-1/2
-                  top-full
-                  w-[720px]
-                  -translate-x-1/2
-                  translate-y-3
-                  overflow-hidden
-                  rounded-b-lg
-                  border
-                  border-slate-200
-                  bg-white
-                  opacity-0
-                  shadow-2xl
-                  transition-all
-                  duration-200
-                  group-hover:visible
-                  group-hover:translate-y-0
-                  group-hover:opacity-100
-                "
-              >
+  className={`
+    absolute
+    left-1/2
+    top-full
+    w-[720px]
+    -translate-x-1/2
+    overflow-hidden
+    rounded-b-lg
+    border
+    border-slate-200
+    bg-white
+    shadow-2xl
+    transition-all
+    duration-200
+    ${
+      productosMenuOpen
+        ? "visible translate-y-0 opacity-100"
+        : "invisible translate-y-3 opacity-0"
+    }
+    group-hover:visible
+    group-hover:translate-y-0
+    group-hover:opacity-100
+  `}
+>
 
                 <div className="grid grid-cols-[215px_1fr]">
 
@@ -288,7 +308,7 @@ export default function Home() {
                         selectedBrand as keyof typeof productsByBrand
                       ].map((product) => {
 
-                        let href = "#contacto";
+                        let href = "contacto";
 
                         //ASHCROFT
 
@@ -526,7 +546,7 @@ export default function Home() {
             {/* SERVICIOS */}
 
             <a
-              href="/#servicios"
+              href="/servicios"
               className="font-semibold transition hover:text-blue-600"
             >
               SERVICIOS
@@ -546,7 +566,7 @@ export default function Home() {
             {/* CONTACTO */}
 
             <a
-              href="/#contacto"
+              href="/contacto"
               className="
                 rounded-md
                 bg-blue-600
@@ -611,7 +631,7 @@ export default function Home() {
               {/* NOSOTROS */}
 
               <a
-                href="/#nosotros"
+                href="/nosotros"
                 onClick={() => setMenuOpen(false)}
                 className="border-b py-4 font-semibold"
               >
@@ -1569,7 +1589,7 @@ export default function Home() {
               {/* SERVICIOS */}
 
               <a
-                href="/#servicios"
+                href="/servicios"
                 onClick={() => setMenuOpen(false)}
                 className="border-b py-4 font-semibold"
               >
@@ -1591,7 +1611,7 @@ export default function Home() {
               {/* CONTACTO */}
 
               <a
-                href="/#contacto"
+                href="/contacto"
                 onClick={() => setMenuOpen(false)}
                 className="
                   mt-4
@@ -1616,353 +1636,310 @@ export default function Home() {
       </header>
 
 
-      {/* ========================================================= */}
-      {/* HERO */}
-      {/* ========================================================= */}
-
-      <section
-        id="inicio"
-        className="relative overflow-hidden bg-slate-950"
-      >
-
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-900/90 to-blue-900/70" />
-
-
-        <div className="relative mx-auto flex min-h-[620px] max-w-7xl items-center px-6 py-24">
-
-          <div className="max-w-3xl">
-
-            <p className="mb-5 font-bold uppercase tracking-[0.25em] text-blue-400">
-              ORSUPPLY
-            </p>
-
-
-            <h1 className="text-4xl font-black leading-tight text-white sm:text-5xl lg:text-6xl">
-
-              Soluciones para la
-
-              <span className="block text-blue-400">
-                industria petrolera
-              </span>
-
-            </h1>
-
-
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-              Comercialización, suministro y servicios especializados
-              para válvulas de control, instrumentación y equipos
-              utilizados en la industria energética.
-            </p>
-
-
-            <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-
-              <a
-                href="#contacto"
-                className="
-                  rounded-md
-                  bg-blue-600
-                  px-7
-                  py-4
-                  text-center
-                  font-bold
-                  text-white
-                  transition
-                  hover:bg-blue-700
-                "
-              >
-                SOLICITAR COTIZACIÓN
-              </a>
-
-
-              <a
-                href="#productos"
-                className="
-                  rounded-md
-                  border
-                  border-white/30
-                  px-7
-                  py-4
-                  text-center
-                  font-bold
-                  text-white
-                  transition
-                  hover:bg-white
-                  hover:text-slate-900
-                "
-              >
-                VER PRODUCTOS
-              </a>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </section>
-
-
-      {/* ========================================================= */}
-      {/* NOSOTROS */}
-      {/* ========================================================= */}
-
-      <section
-        id="nosotros"
-        className="mx-auto max-w-7xl px-6 py-24"
-      >
-
-        <div className="grid gap-12 lg:grid-cols-2">
-
-          <div>
-
-            <p className="font-bold uppercase tracking-widest text-blue-600">
-              NOSOTROS
-            </p>
-
-            <h2 className="mt-3 text-3xl font-black sm:text-4xl">
-              Experiencia y soluciones para la industria
-            </h2>
-
-          </div>
-
-
-          <div className="text-lg leading-8 text-slate-600">
-
-            <p>
-              En Orsupply ofrecemos soluciones especializadas para
-              aplicaciones industriales, con enfoque en equipos,
-              instrumentación y válvulas utilizadas en el sector
-              petrolero y energético.
-            </p>
-
-          </div>
-
-        </div>
-
-      </section>
-
-
-      {/* ========================================================= */}
-      {/* PRODUCTOS */}
-      {/* ========================================================= */}
-
-      <section
-        id="productos"
-        className="bg-slate-50 px-6 py-24"
-      >
-
-        <div className="mx-auto max-w-7xl">
-
-          <div className="mb-12">
-
-            <p className="font-bold uppercase tracking-widest text-blue-600">
-              PRODUCTOS
-            </p>
-
-            <h2 className="mt-3 text-3xl font-black sm:text-4xl">
-              Marcas que representamos
-            </h2>
-
-            <p className="mt-4 max-w-2xl text-slate-600">
-              Consulta nuestras principales líneas de productos y
-              soluciones para aplicaciones industriales.
-            </p>
-
-          </div>
-
-
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-
-            {brands.map((brand) => (
-
-              <a
-                key={brand}
-                href="#contacto"
-                className="
-                  group
-                  cursor-pointer
-                  border
-                  border-slate-200
-                  bg-white
-                  p-7
-                  transition
-                  hover:-translate-y-1
-                  hover:border-blue-500
-                  hover:shadow-lg
-                "
-              >
-
-                <h3 className="text-lg font-bold text-slate-800 transition group-hover:text-blue-600">
-                  {brand}
-                </h3>
-
-                <p className="mt-4 text-sm text-slate-500">
-                  Ver productos →
-                </p>
-
-              </a>
-
-            ))}
-
-          </div>
-
-        </div>
-
-      </section>
-
-
-      {/* ========================================================= */}
-      {/* SERVICIOS */}
-      {/* ========================================================= */}
-
-      <section
-        id="servicios"
-        className="mx-auto max-w-7xl px-6 py-24"
-      >
-
-        <div className="mb-12">
-
-          <p className="font-bold uppercase tracking-widest text-blue-600">
-            SERVICIOS
-          </p>
-
-          <h2 className="mt-3 text-3xl font-black sm:text-4xl">
-            Servicios especializados
-          </h2>
-
-        </div>
-
-
-        <div className="grid gap-6 md:grid-cols-3">
-
-          <div className="border-l-4 border-blue-600 bg-slate-50 p-7">
-
-            <h3 className="text-xl font-bold">
-              Mantenimiento de válvulas
-            </h3>
-
-            <p className="mt-3 text-slate-600">
-              Servicios de mantenimiento y atención especializada
-              para válvulas de control.
-            </p>
-
-          </div>
-
-
-          <div className="border-l-4 border-blue-600 bg-slate-50 p-7">
-
-            <h3 className="text-xl font-bold">
-              Suministro industrial
-            </h3>
-
-            <p className="mt-3 text-slate-600">
-              Suministro de equipos, refacciones e instrumentación
-              para aplicaciones industriales.
-            </p>
-
-          </div>
-
-
-          <div className="border-l-4 border-blue-600 bg-slate-50 p-7">
-
-            <h3 className="text-xl font-bold">
-              Soporte técnico
-            </h3>
-
-            <p className="mt-3 text-slate-600">
-              Asesoría técnica para la selección y aplicación
-              de equipos y soluciones industriales.
-            </p>
-
-          </div>
-
-        </div>
-
-      </section>
-
-
-      {/* ========================================================= */}
-      {/* CLIENTES */}
-      {/* ========================================================= */}
-
-      <section
-        id="clientes"
-        className="bg-slate-900 px-6 py-24 text-white"
-      >
-
-        <div className="mx-auto max-w-7xl text-center">
-
-          <p className="font-bold uppercase tracking-widest text-blue-400">
-            CLIENTES
-          </p>
-
-          <h2 className="mt-3 text-3xl font-black sm:text-4xl">
-            Confianza para aplicaciones críticas
-          </h2>
-
-          <p className="mx-auto mt-5 max-w-2xl text-slate-300">
-            Trabajamos para ofrecer soluciones confiables y atención
-            especializada a nuestros clientes industriales.
-          </p>
-
-        </div>
-
-      </section>
-
-
-      {/* ========================================================= */}
-      {/* CONTACTO */}
-      {/* ========================================================= */}
-
-      <section
-        id="contacto"
-        className="px-6 py-24"
-      >
-
-        <div
-          className="
-            mx-auto
-            max-w-5xl
-            rounded-2xl
-            bg-blue-600
-            px-8
-            py-14
-            text-center
-            text-white
-          "
+      
+{/* =========================
+    HERO PRINCIPAL
+========================= */}
+<section className="relative isolate min-h-[560px] overflow-hidden bg-[#07142b]">
+  <img
+    src="/images/hero-refineria-valvula.png"
+    alt="Refinería y válvula de control industrial"
+    className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+  />
+  <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#061329] via-[#061329]/90 to-[#061329]/15" />
+
+  <div className="mx-auto flex min-h-[560px] max-w-7xl items-center px-6 py-20">
+    <div className="max-w-2xl text-white">
+      
+
+      <h1 className="text-4xl font-extrabold leading-tight md:text-6xl">
+        Soluciones para la
+        <span className="block text-blue-400">
+          industria petrolera
+        </span>
+      </h1>
+
+      <p className="mt-6 max-w-xl text-base leading-8 text-slate-200 md:text-lg">
+        Comercialización, suministro y servicios especializados
+        para válvulas de control, instrumentación y equipos
+        utilizados en la industria energética.
+      </p>
+
+      <div className="mt-9 flex flex-wrap gap-4">
+        <a
+          href="/contacto"
+          className="rounded-lg bg-blue-600 px-7 py-4 text-sm font-bold text-white shadow-lg transition hover:bg-blue-700"
         >
+          SOLICITAR COTIZACIÓN →
+        </a>
 
-          <h2 className="text-3xl font-black sm:text-4xl">
-            ¿Necesitas una cotización?
-          </h2>
+       <button
+  type="button"
+  onClick={() => {
+    setProductosMenuOpen(true);
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }}
+  className="rounded-lg bg-blue-600 px-7 py-4 text-sm font-bold text-white shadow-lg transition hover:bg-blue-700"
+>
+  VER PRODUCTOS →
+</button>
+      </div>
+    </div>
+  </div>
+</section>
 
-          <p className="mx-auto mt-4 max-w-2xl text-blue-100">
-            Ponte en contacto con nuestro equipo y cuéntanos qué
-            solución necesitas.
+{/* =========================
+    FORTALEZAS
+========================= */}
+<section className="border-b border-slate-200 bg-white py-8">
+  <div className="mx-auto grid max-w-7xl gap-7 px-6 sm:grid-cols-2 lg:grid-cols-4">
+
+    {[
+      {
+        icon: "◇",
+        title: "Calidad",
+        description: "Productos y servicios confiables.",
+      },
+      {
+        icon: "⬡",
+        title: "Seguridad",
+        description: "Enfoque en la operación segura y continua.",
+      },
+      {
+        icon: "⚙",
+        title: "Especialización",
+        description: "Experiencia técnica en válvulas e instrumentación.",
+      },
+      {
+        icon: "↔",
+        title: "Atención cercana",
+        description: "Acompañamiento en cada requerimiento.",
+      },
+    ].map((item) => (
+      <div
+        key={item.title}
+        className="flex items-center gap-4 border-slate-200 lg:border-r lg:last:border-r-0"
+      >
+        <span className="text-4xl text-blue-600">{item.icon}</span>
+        <div>
+          <h3 className="font-bold text-slate-900">{item.title}</h3>
+          <p className="mt-1 text-sm leading-5 text-slate-600">
+            {item.description}
           </p>
-
-          <a
-            href="mailto:contacto@orsupply.com"
-            className="
-              mt-8
-              inline-block
-              rounded-md
-              bg-white
-              px-8
-              py-4
-              font-bold
-              text-blue-700
-              transition
-              hover:bg-slate-100
-            "
-          >
-            CONTACTARNOS
-          </a>
-
         </div>
+      </div>
+    ))}
+  </div>
+</section>
 
-      </section>
+{/* =========================
+    NOSOTROS
+========================= */}
+<section className="bg-slate-50 py-20 md:py-24">
+  <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 md:grid-cols-2">
+
+    <div className="overflow-hidden rounded-2xl shadow-lg">
+      <img
+        src="/images/nosotros-refineria.png"
+        alt="Instalaciones de la industria petrolera"
+        className="h-[300px] w-full object-cover md:h-[380px]"
+      />
+    </div>
+
+    <div>
+      <p className="mb-4 text-sm font-bold tracking-[0.2em] text-blue-600">
+        NOSOTROS
+      </p>
+
+      <h2 className="text-3xl font-extrabold leading-tight text-slate-950 md:text-4xl">
+        Experiencia y soluciones para la industria
+      </h2>
+
+      <p className="mt-6 leading-8 text-slate-600">
+        En ORSUPPLY ofrecemos soluciones especializadas para
+        aplicaciones industriales, con enfoque en equipos,
+        instrumentación y válvulas utilizadas en el sector
+        petrolero y energético.
+      </p>
+
+      <p className="mt-4 leading-8 text-slate-600">
+        Somos una empresa mexicana con una visión de crecimiento,
+        comprometida con brindar atención cercana, calidad y
+        soluciones que contribuyan a la confiabilidad de las
+        operaciones de nuestros clientes.
+      </p>
+
+      <a
+        href="/nosotros"
+        className="mt-7 inline-flex rounded-lg bg-blue-600 px-7 py-3 font-bold text-white transition hover:bg-blue-700"
+      >
+        CONÓCENOS →
+      </a>
+    </div>
+  </div>
+</section>
+
+{/* =========================
+    MARCAS
+========================= */}
+<section className="bg-white py-20">
+  <div className="mx-auto max-w-7xl px-6">
+
+    <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+      <div>
+        <p className="mb-3 text-sm font-bold tracking-[0.2em] text-blue-600">
+          PRODUCTOS
+        </p>
+        <h2 className="text-3xl font-extrabold text-slate-950 md:text-4xl">
+          Marcas que representamos
+        </h2>
+      </div>
+
+      <p className="max-w-md leading-7 text-slate-600">
+        Consulta nuestras principales líneas de productos
+        y soluciones para aplicaciones industriales.
+      </p>
+    </div>
+
+   <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+  {[
+    "ASHCROFT",
+    "BECKER",
+    "CONSOLIDATED",
+    "MASONEILAN",
+    "MOONEY",
+    "HP VALVES",
+    "ROTORK",
+    "NUOVO PIGNONE VALVES",
+  ].map((brand) => (
+    <button
+      key={brand}
+      type="button"
+      className="flex min-h-[90px] w-full items-center justify-center rounded-xl border border-slate-200 bg-white p-5 text-center text-base font-extrabold tracking-tight text-slate-800 shadow-sm transition hover:-translate-y-1 hover:border-blue-400 hover:shadow-md"
+    >
+      {brand}
+    </button>
+  ))}
+</div>
+  </div>
+</section>
+
+{/* =========================
+    SERVICIOS
+========================= */}
+<section className="bg-slate-50 py-20">
+  <div className="mx-auto max-w-7xl px-6">
+
+    <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+      <div>
+        <p className="mb-3 text-sm font-bold tracking-[0.2em] text-blue-600">
+          SERVICIOS
+        </p>
+        <h2 className="text-3xl font-extrabold text-slate-950 md:text-4xl">
+          Servicios especializados
+        </h2>
+      </div>
+
+      <p className="max-w-md leading-7 text-slate-600">
+        Mantenimiento, integración y soporte técnico
+        para la confiabilidad de tus operaciones.
+      </p>
+    </div>
+
+    <div className="grid gap-7 md:grid-cols-3">
+
+  <button
+    type="button"
+    className="w-full rounded-xl border border-slate-200 border-l-4 border-l-blue-600 bg-white p-7 text-left shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+  >
+    <div className="text-4xl text-blue-600">⚙</div>
+    <h3 className="mt-4 text-xl font-bold text-slate-950">
+      Mantenimiento de válvulas
+    </h3>
+    <p className="mt-3 leading-7 text-slate-600">
+      Servicios de mantenimiento y atención especializada
+      para válvulas de control.
+    </p>
+  </button>
+
+  <button
+    type="button"
+    className="w-full rounded-xl border border-slate-200 border-l-4 border-l-blue-600 bg-white p-7 text-left shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+  >
+    <div className="text-4xl text-blue-600">◉</div>
+    <h3 className="mt-4 text-xl font-bold text-slate-950">
+      Suministro industrial
+    </h3>
+    <p className="mt-3 leading-7 text-slate-600">
+      Suministro de equipos, refacciones e instrumentación
+      para aplicaciones industriales.
+    </p>
+  </button>
+
+  <button
+    type="button"
+    className="w-full rounded-xl border border-slate-200 border-l-4 border-l-blue-600 bg-white p-7 text-left shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+  >
+    <div className="text-4xl text-blue-600">⌕</div>
+    <h3 className="mt-4 text-xl font-bold text-slate-950">
+      Soporte técnico
+    </h3>
+    <p className="mt-3 leading-7 text-slate-600">
+      Asesoría técnica para la selección y aplicación
+      de equipos y soluciones industriales.
+    </p>
+  </button>
+
+</div>
+
+    <div className="mt-9 text-center">
+      <a
+        href="/servicios"
+        className="inline-block rounded-lg border border-blue-600 px-7 py-3 font-bold text-blue-700 transition hover:bg-blue-600 hover:text-white"
+      >
+        CONOCE TODOS LOS SERVICIOS →
+      </a>
+    </div>
+  </div>
+</section>
+
+{/* =========================
+    BANNER COTIZACIÓN
+========================= */}
+<section className="bg-white px-6 py-16">
+  <div className="relative mx-auto max-w-7xl overflow-hidden rounded-2xl bg-blue-900 shadow-lg">
+
+    <img
+      src="/images/banner-cotizacion-pumpjack.png"
+      alt="Equipo de extracción de petróleo"
+      className="absolute inset-0 h-full w-full object-cover"
+    />
+
+    <div className="absolute inset-0 bg-gradient-to-r from-blue-900 via-blue-900/90 to-blue-900/10" />
+
+    <div className="relative max-w-3xl px-8 py-14 text-white md:px-12 md:py-16">
+      <h2 className="text-3xl font-extrabold md:text-4xl">
+        ¿Necesitas una cotización?
+      </h2>
+
+      <p className="mt-4 leading-7 text-blue-100">
+        Ponte en contacto con nuestro equipo y cuéntanos
+        qué solución necesitas.
+      </p>
+
+      <a
+        href="/contacto"
+        className="mt-7 inline-flex rounded-lg bg-white px-7 py-4 text-sm font-bold text-blue-700 transition hover:bg-blue-50"
+      >
+        CONTACTARNOS →
+      </a>
+    </div>
+  </div>
+</section>
+
 
 
     
@@ -2009,7 +1986,7 @@ export default function Home() {
                 </a>
 
                 <a
-                  href="/#nosotros"
+                  href="/nosotros"
                   className="hover:text-white transition"
                 >
                   Nosotros
@@ -2023,7 +2000,7 @@ export default function Home() {
                 </a>
 
                 <a
-                  href="/#servicios"
+                  href="/servicios"
                   className="hover:text-white transition"
                 >
                   Servicios
@@ -2037,7 +2014,7 @@ export default function Home() {
                 </a>
 
                 <a
-                  href="/#contacto"
+                  href="/contacto"
                   className="hover:text-white transition"
                 >
                   Contacto

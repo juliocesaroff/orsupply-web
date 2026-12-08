@@ -67,6 +67,67 @@ const productsByBrand = {
 
 const brands = Object.keys(productsByBrand);
 
+type Servicio = {
+  numero: string;
+  titulo: string;
+  descripcion: string;
+};
+
+const servicios: Servicio[] = [
+  {
+    numero: "01",
+    titulo: "Pruebas de hermeticidad",
+    descripcion: "Verificación de fugas en válvulas de control y manuales.",
+  },
+  {
+    numero: "02",
+    titulo: "Pruebas hidrostáticas",
+    descripcion: "Pruebas de presión a cuerpos de válvulas.",
+  },
+  {
+    numero: "03",
+    titulo: "Calibraciones",
+    descripcion: "Calibración de posicionadores, accesorios y válvulas de seguridad.",
+  },
+  {
+    numero: "04",
+    titulo: "Niveles neumáticos y digitales",
+    descripcion: "Mantenimiento, calibración y pruebas de funcionamiento.",
+  },
+  {
+    numero: "05",
+    titulo: "Mantenimiento a instrumentos",
+    descripcion: "Mantenimiento y calibración de transmisores y medidores de flujo.",
+  },
+  {
+    numero: "06",
+    titulo: "EVT PRO 2.0",
+    descripcion: "Calibración en línea de válvulas de seguridad PSV.",
+  },
+  {
+    numero: "07",
+    titulo: "Válvulas de control",
+    descripcion: "Mantenimiento integral, limpieza, ensamble y rectificado.",
+  },
+  {
+    numero: "08",
+    titulo: "Válvulas de seguridad",
+    descripcion: "Mantenimiento, lapeado, rectificado y pruebas.",
+  },
+  {
+    numero: "09",
+    titulo: "Válvulas manuales y SDV",
+    descripcion: "Mantenimiento de válvulas, actuadores e integración de accesorios.",
+  },
+  {
+    numero: "10",
+    titulo: "Sistemas de pintura",
+    descripcion: "Recubrimientos, sandblast y control de calidad.",
+  },
+];
+
+
+
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [selectedBrand, setSelectedBrand] = useState("ASHCROFT");
@@ -144,7 +205,7 @@ export default function Home() {
             {/* NOSOTROS */}
 
             <a
-              href="/#nosotros"
+              href="/nosotros"
               className="font-semibold transition hover:text-blue-600"
             >
               NOSOTROS
@@ -288,7 +349,7 @@ export default function Home() {
                         selectedBrand as keyof typeof productsByBrand
                       ].map((product) => {
 
-                        let href = "#contacto";
+                        let href = "contacto";
 
                         //ASHCROFT
 
@@ -526,7 +587,7 @@ export default function Home() {
             {/* SERVICIOS */}
 
             <a
-              href="/#servicios"
+              href="/servicios"
               className="font-semibold transition hover:text-blue-600"
             >
               SERVICIOS
@@ -546,7 +607,7 @@ export default function Home() {
             {/* CONTACTO */}
 
             <a
-              href="/#contacto"
+              href="/contacto"
               className="
                 rounded-md
                 bg-blue-600
@@ -611,7 +672,7 @@ export default function Home() {
               {/* NOSOTROS */}
 
               <a
-                href="/#nosotros"
+                href="/nosotros"
                 onClick={() => setMenuOpen(false)}
                 className="border-b py-4 font-semibold"
               >
@@ -1569,7 +1630,7 @@ export default function Home() {
               {/* SERVICIOS */}
 
               <a
-                href="/#servicios"
+                href="/servicios"
                 onClick={() => setMenuOpen(false)}
                 className="border-b py-4 font-semibold"
               >
@@ -1591,7 +1652,7 @@ export default function Home() {
               {/* CONTACTO */}
 
               <a
-                href="/#contacto"
+                href="/contacto"
                 onClick={() => setMenuOpen(false)}
                 className="
                   mt-4
@@ -1614,6 +1675,141 @@ export default function Home() {
         )}
 
       </header>
+
+
+{/* CUERPO DE SERVICIOS */}
+
+<section className="bg-slate-950 py-24 text-white">
+  <div className="mx-auto max-w-7xl px-6">
+    <p className="mb-4 text-sm font-bold uppercase tracking-[0.25em] text-blue-400">
+      Nuestros servicios
+    </p>
+
+    <h1 className="max-w-3xl text-4xl font-bold leading-tight md:text-5xl">
+      Soluciones especializadas para la industria petrolera
+    </h1>
+
+    <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">
+      En ORSUPPLY ofrecemos soluciones integrales para el
+      mantenimiento, calibración y evaluación de válvulas e
+      instrumentación industrial. Contamos con servicios
+      especializados en campo y taller, enfocados en la
+      confiabilidad, seguridad y continuidad operativa.
+    </p>
+
+   
+  </div>
+</section>
+
+{/* LISTADO DE SERVICIOS */}
+
+<section className="py-20">
+  <div className="mx-auto max-w-7xl px-6">
+    <div className="mb-12 text-center">
+      <p className="mb-3 text-sm font-bold uppercase tracking-widest text-blue-700">
+        Experiencia y soluciones
+      </p>
+
+      <h2 className="text-3xl font-bold text-slate-900 md:text-4xl">
+        Nuestros servicios
+      </h2>
+
+      <p className="mx-auto mt-4 max-w-2xl text-slate-600">
+        Servicios especializados para atender los requerimientos
+        de mantenimiento y operación de la industria.
+      </p>
+    </div>
+
+    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {servicios.map((servicio) => (
+        <article
+          key={servicio.numero}
+          className="rounded-xl border border-slate-200 bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-lg"
+        >
+          <span className="text-sm font-bold text-blue-600">
+            {servicio.numero}
+          </span>
+
+          <h3 className="mt-4 text-xl font-bold text-slate-900">
+            {servicio.titulo}
+          </h3>
+
+          <p className="mt-3 text-sm leading-7 text-slate-600">
+            {servicio.descripcion}
+          </p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+{/* CATÁLOGO PDF */}
+
+<section className="bg-slate-100 py-20">
+  <div className="mx-auto max-w-7xl px-6">
+    <div className="grid items-center gap-10 rounded-2xl bg-slate-950 p-8 text-white md:grid-cols-2 md:p-12">
+      <div>
+        <p className="mb-3 text-sm font-bold uppercase tracking-widest text-blue-400">
+          Catálogo ORSUPPLY
+        </p>
+
+        <h2 className="text-3xl font-bold">
+          Conoce nuestro catálogo general de servicios
+        </h2>
+
+        <p className="mt-5 leading-7 text-slate-300">
+          Consulta nuestro documento completo para conocer
+          las actividades, alcances y soluciones que ofrecemos
+          para la industria petrolera.
+        </p>
+
+        <div className="mt-8 flex flex-wrap gap-4">
+          <a
+            href="/servicios/Servicios_orsupply.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700"
+          >
+            Ver catálogo PDF ↗
+          </a>
+
+         
+        </div>
+      </div>
+
+      <div className="rounded-xl bg-white p-3 shadow-xl">
+        <iframe
+          src="/servicios/Servicios_orsupply.pdf"
+          title="Catálogo general de servicios ORSUPPLY"
+          className="h-[420px] w-full rounded-lg"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* CONTACTO */}
+
+<section className="py-16 text-center">
+  <div className="mx-auto max-w-3xl px-6">
+    <h2 className="text-3xl font-bold text-slate-900">
+      ¿Necesitas alguno de nuestros servicios?
+    </h2>
+
+    <p className="mt-4 text-slate-600">
+      Contáctanos y compártenos los detalles de tu requerimiento.
+      Nuestro equipo podrá orientarte.
+    </p>
+
+    <a
+      href="/contacto"
+      className="mt-7 inline-block rounded-lg bg-blue-700 px-8 py-3 font-bold text-white transition hover:bg-blue-800"
+    >
+      Contactar a ORSUPPLY →
+    </a>
+  </div>
+</section>
+
 
 
 
@@ -1663,7 +1859,7 @@ export default function Home() {
                 </a>
 
                 <a
-                  href="/#nosotros"
+                  href="/nosotros"
                   className="hover:text-white transition"
                 >
                   Nosotros
@@ -1677,7 +1873,7 @@ export default function Home() {
                 </a>
 
                 <a
-                  href="/#servicios"
+                  href="/servicios"
                   className="hover:text-white transition"
                 >
                   Servicios
@@ -1691,7 +1887,7 @@ export default function Home() {
                 </a>
 
                 <a
-                  href="/#contacto"
+                  href="/contacto"
                   className="hover:text-white transition"
                 >
                   Contacto

@@ -144,7 +144,7 @@ export default function Home() {
             {/* NOSOTROS */}
 
             <a
-              href="/#nosotros"
+              href="/nosotros"
               className="font-semibold transition hover:text-blue-600"
             >
               NOSOTROS
@@ -288,7 +288,7 @@ export default function Home() {
                         selectedBrand as keyof typeof productsByBrand
                       ].map((product) => {
 
-                        let href = "#contacto";
+                        let href = "contacto";
 
                         //ASHCROFT
 
@@ -526,7 +526,7 @@ export default function Home() {
             {/* SERVICIOS */}
 
             <a
-              href="/#servicios"
+              href="/servicios"
               className="font-semibold transition hover:text-blue-600"
             >
               SERVICIOS
@@ -546,7 +546,7 @@ export default function Home() {
             {/* CONTACTO */}
 
             <a
-              href="/#contacto"
+              href="/contacto"
               className="
                 rounded-md
                 bg-blue-600
@@ -611,7 +611,7 @@ export default function Home() {
               {/* NOSOTROS */}
 
               <a
-                href="/#nosotros"
+                href="/nosotros"
                 onClick={() => setMenuOpen(false)}
                 className="border-b py-4 font-semibold"
               >
@@ -1569,7 +1569,7 @@ export default function Home() {
               {/* SERVICIOS */}
 
               <a
-                href="/#servicios"
+                href="/servicios"
                 onClick={() => setMenuOpen(false)}
                 className="border-b py-4 font-semibold"
               >
@@ -1591,7 +1591,7 @@ export default function Home() {
               {/* CONTACTO */}
 
               <a
-                href="/#contacto"
+                href="/contacto"
                 onClick={() => setMenuOpen(false)}
                 className="
                   mt-4
@@ -1714,7 +1714,7 @@ export default function Home() {
 
               <div className="flex flex-col sm:flex-row gap-4">
                 <a
-                  href="/#contacto"
+                  href="/contacto"
                    className="inline-flex items-center justify-center px-6 py-3 bg-blue-700 text-white font-semibold rounded-lg hover:bg-blue-800 transition"
                  
                 >
@@ -1876,7 +1876,7 @@ export default function Home() {
                 </a>
 
                 <a
-                  href="/#nosotros"
+                  href="/nosotros"
                   className="hover:text-white transition"
                 >
                   Nosotros
@@ -1890,7 +1890,7 @@ export default function Home() {
                 </a>
 
                 <a
-                  href="/#servicios"
+                  href="/servicios"
                   className="hover:text-white transition"
                 >
                   Servicios
@@ -1904,7 +1904,7 @@ export default function Home() {
                 </a>
 
                 <a
-                  href="/#contacto"
+                  href="/contacto"
                   className="hover:text-white transition"
                 >
                   Contacto

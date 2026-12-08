@@ -66,6 +66,23 @@ const productsByBrand = {
 };
 
 const brands = Object.keys(productsByBrand);
+const valores = [
+  {
+    titulo: "Confiabilidad",
+    descripcion: "Soluciones enfocadas en la seguridad y continuidad operativa.",
+    icono: "shield-check",
+  },
+  {
+    titulo: "Compromiso",
+    descripcion: "Atención cercana y relaciones comerciales a largo plazo.",
+    icono: "handshake",
+  },
+  {
+    titulo: "Calidad",
+    descripcion: "Enfoque en el servicio y la mejora continua.",
+    icono: "award",
+  },
+];
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -144,7 +161,7 @@ export default function Home() {
             {/* NOSOTROS */}
 
             <a
-              href="/#nosotros"
+              href="/nosotros"
               className="font-semibold transition hover:text-blue-600"
             >
               NOSOTROS
@@ -288,7 +305,7 @@ export default function Home() {
                         selectedBrand as keyof typeof productsByBrand
                       ].map((product) => {
 
-                        let href = "#contacto";
+                        let href = "contacto";
 
                         //ASHCROFT
 
@@ -526,7 +543,7 @@ export default function Home() {
             {/* SERVICIOS */}
 
             <a
-              href="/#servicios"
+              href="/servicios"
               className="font-semibold transition hover:text-blue-600"
             >
               SERVICIOS
@@ -546,7 +563,7 @@ export default function Home() {
             {/* CONTACTO */}
 
             <a
-              href="/#contacto"
+              href="/contacto"
               className="
                 rounded-md
                 bg-blue-600
@@ -611,7 +628,7 @@ export default function Home() {
               {/* NOSOTROS */}
 
               <a
-                href="/#nosotros"
+                href="/nosotros"
                 onClick={() => setMenuOpen(false)}
                 className="border-b py-4 font-semibold"
               >
@@ -1569,7 +1586,7 @@ export default function Home() {
               {/* SERVICIOS */}
 
               <a
-                href="/#servicios"
+                href="/servicios"
                 onClick={() => setMenuOpen(false)}
                 className="border-b py-4 font-semibold"
               >
@@ -1591,7 +1608,7 @@ export default function Home() {
               {/* CONTACTO */}
 
               <a
-                href="/#contacto"
+                href="/contacto"
                 onClick={() => setMenuOpen(false)}
                 className="
                   mt-4
@@ -1614,6 +1631,153 @@ export default function Home() {
         )}
 
       </header>
+
+
+
+
+{/* HERO NOSOTROS */}
+<section className="relative overflow-hidden bg-slate-950 text-white">
+  <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-20 md:grid-cols-2 md:py-24">
+    <div>
+      <p className="mb-4 text-sm font-bold uppercase tracking-[0.25em] text-blue-400">
+        Conócenos
+      </p>
+
+      <h1 className="text-4xl font-bold leading-tight md:text-5xl">
+        Soluciones para la industria petrolera
+      </h1>
+
+      <p className="mt-6 text-lg leading-8 text-slate-300">
+        En ORSUPPLY somos una empresa mexicana dedicada a la
+        comercialización de productos y prestación de servicios
+        especializados para el mantenimiento, calibración y
+        confiabilidad de válvulas e instrumentación industrial.
+      </p>
+
+      
+    </div>
+
+    <div className="relative">
+      <img
+        src="/nosotros/refineria-orsupply.jpeg"
+        alt="Instalaciones industriales y válvula de control"
+        className="h-[320px] w-full rounded-2xl object-cover shadow-2xl md:h-[400px]"
+      />
+    </div>
+  </div>
+</section>
+
+{/* HISTORIA, MISIÓN Y VISIÓN */}
+<section className="bg-slate-50 py-20">
+  <div className="mx-auto max-w-7xl px-6">
+    <div className="mb-12 text-center">
+      <p className="text-sm font-bold uppercase tracking-widest text-blue-700">
+        Quiénes somos
+      </p>
+      <h2 className="mt-3 text-3xl font-bold text-slate-900 md:text-4xl">
+        Nuestra identidad
+      </h2>
+    </div>
+
+    <div className="grid gap-7 lg:grid-cols-3">
+      <article className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+        <div className="mb-5 text-3xl text-blue-600">⌂</div>
+        <h3 className="text-2xl font-bold text-slate-900">
+          Nuestra historia
+        </h3>
+        <p className="mt-5 leading-7 text-slate-600">
+          ORSUPPLY es una empresa de reciente creación que nace
+          con el propósito de atender las necesidades de
+          mantenimiento, calibración y suministro de válvulas e
+          instrumentación en la industria petrolera.
+        </p>
+        <p className="mt-4 leading-7 text-slate-600">
+          Con un equipo técnico comprometido y una clara visión
+          de crecimiento, trabajamos para consolidarnos como
+          una opción confiable y competitiva en el sector,
+          construyendo relaciones comerciales duraderas y
+          ofreciendo soluciones de calidad.
+        </p>
+      </article>
+
+      <article className="rounded-2xl bg-slate-950 p-8 text-white shadow-sm">
+        <div className="mb-5 text-3xl text-blue-400">◎</div>
+        <h3 className="text-2xl font-bold">Misión</h3>
+        <p className="mt-5 leading-7 text-slate-300">
+          Proporcionar productos y servicios especializados en
+          válvulas e instrumentación industrial, con altos
+          estándares de calidad, seguridad y confiabilidad,
+          contribuyendo a la continuidad operativa de nuestros
+          clientes en la industria petrolera.
+        </p>
+      </article>
+
+      <article className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+        <div className="mb-5 text-3xl text-blue-600">◈</div>
+        <h3 className="text-2xl font-bold text-slate-900">
+          Visión
+        </h3>
+        <p className="mt-5 leading-7 text-slate-600">
+          Consolidarnos como una empresa referente en el
+          mantenimiento y suministro de soluciones para la
+          industria petrolera, reconocida por la calidad de
+          nuestros servicios, la confianza de nuestros clientes
+          y nuestro compromiso con la mejora continua.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+{/* VALORES */}
+<section className="py-20">
+  <div className="mx-auto max-w-7xl px-6">
+    <div className="mb-12 text-center">
+      <h2 className="text-3xl font-bold text-slate-900">
+        Lo que nos distingue
+      </h2>
+      <p className="mt-4 text-slate-600">
+        Principios que orientan nuestro trabajo y relación con los clientes.
+      </p>
+    </div>
+
+    <div className="grid gap-8 md:grid-cols-3">
+      {valores.map((valor) => (
+        <div
+          key={valor.titulo}
+          className="rounded-xl border border-slate-200 p-7 text-center transition hover:-translate-y-1 hover:shadow-lg"
+        >
+          <h3 className="text-xl font-bold text-slate-900">
+            {valor.titulo}
+          </h3>
+          <p className="mt-3 leading-7 text-slate-600">
+            {valor.descripcion}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+{/* LLAMADO A LA ACCIÓN */}
+<section className="bg-blue-700 py-16 text-center text-white">
+  <div className="mx-auto max-w-3xl px-6">
+    <h2 className="text-3xl font-bold">
+      Construyamos soluciones juntos
+    </h2>
+    <p className="mt-4 leading-7 text-blue-100">
+      Estamos listos para conocer tus necesidades y ofrecerte
+      soluciones para tus operaciones industriales.
+    </p>
+    <a
+      href="/contacto"
+      className="mt-7 inline-block rounded-lg bg-white px-8 py-3 font-bold text-blue-800 transition hover:bg-slate-100"
+    >
+      Contactar a ORSUPPLY →
+    </a>
+  </div>
+</section>
+
 
 
 
@@ -1663,7 +1827,7 @@ export default function Home() {
                 </a>
 
                 <a
-                  href="/#nosotros"
+                  href="/nosotros"
                   className="hover:text-white transition"
                 >
                   Nosotros
@@ -1677,7 +1841,7 @@ export default function Home() {
                 </a>
 
                 <a
-                  href="/#servicios"
+                  href="/servicios"
                   className="hover:text-white transition"
                 >
                   Servicios
@@ -1691,7 +1855,7 @@ export default function Home() {
                 </a>
 
                 <a
-                  href="/#contacto"
+                  href="/contacto"
                   className="hover:text-white transition"
                 >
                   Contacto
