@@ -255,12 +255,7 @@ export default function ProductosPage() {
               SERVICIOS
             </a>
 
-            <a
-              href="/#clientes"
-              className="font-semibold transition hover:text-blue-600"
-            >
-              CLIENTES
-            </a>
+           
 
             <a
               href="/contacto"
@@ -344,13 +339,7 @@ export default function ProductosPage() {
                 SERVICIOS
               </a>
 
-              <a
-                href="/#clientes"
-                onClick={() => setMenuOpen(false)}
-                className="border-b py-4 font-semibold"
-              >
-                CLIENTES
-              </a>
+             
 
               <a
                 href="/contacto"
@@ -512,9 +501,7 @@ export default function ProductosPage() {
                   Servicios
                 </a>
 
-                <a href="/#clientes" className="transition hover:text-white">
-                  Clientes
-                </a>
+               
 
                 <a href="/contacto" className="transition hover:text-white">
                   Contacto

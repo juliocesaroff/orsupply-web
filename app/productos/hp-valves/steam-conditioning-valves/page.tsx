@@ -1,137 +1,152 @@
+
 "use client";
 
 import { useState } from "react";
 
-const productsByBrand = {
-   ASHCROFT: [
-    "ACCESORIOS",
-    "INSTRUMENTOS",
-    "INTERRUPTORES",
-    "MANÓMETROS",
-    "SELLOS DE DIAFRAGMA",
-    "TEMPERATURA",
-    "TERMOPOZOS",
-    "TRANSDUCTORES Y TRANSMISIONES",
-  ],
-  BECKER: [
-    "ACTUADORES TIPO PISTON",
-    "ANTI-SURGE VALVES",
-    "T-BALL CONTROL VALVES",
-    "PILOTO REGULADOR DE VALVULA",
-    "EMERGENCY SHUTDOWN VALVE",
-    "VALVE POSITIONERS",
-  ],
-  CONSOLIDATED: [
-    "ASME SECTION I PROTECCION DE CALDERAS",
-    "ASME SECTION VIII RECIPIENTES SUJETOS A PRESION",
-    "OPERADAS CON PILOTO",
-  ],
-  
-  
-  MASONEILAN: [
-    "INSTRUMENTACION",
-    "REDUCTORES DE PRESION",
-    "TRANSMISOR DE NIVEL",
-    "VALVULAS DE CONTROL TIPO GLOBO",
-    "VALVULAS DE CONTROL TIPO ROTATORIA",
-    "VALVULAS DE USO SEVERO",
-  ],
-  MOONEY: [
-    "REGULADOR MONEY FLOWGRID",
-    "SLAM SHUT REGULADOR",
-    "REGULADOR FLOWMAX",
-    "PILOTOS SERIE 20",
-    "REGULADOR FLEXFLO 900TE",
-  ],
+const marcas = [
+  {
+    nombre: "Ashcroft",
+    slug: "ashcroft",
+    productos: [
+      "Accesorios",
+      "Instrumentos",
+      "Interruptores",
+      "Manómetros",
+      "Sellos de diafragma",
+      "Temperatura",
+      "Termopozos",
+      "Transductores y transmisiones",
+    ],
+  },
+  {
+    nombre: "Becker",
+    slug: "becker",
+    productos: [
+      "Actuadores tipo pistón",
+      "Anti-surge valves",
+      "T-ball control valves",
+      "Piloto regulador de válvula",
+      "Emergency shutdown valve",
+      "Valve positioners",
+    ],
+  },
+  {
+    nombre: "Consolidated",
+    slug: "consolidated",
+    productos: [
+      "ASME Section I - Protección de calderas",
+      "ASME Section VIII - Recipientes sujetos a presión",
+      "Operadas con piloto",
+    ],
+  },
+  {
+    nombre: "Masoneilan",
+    slug: "masoneilan",
+    productos: [
+      "Instrumentación",
+      "Reductores de presión",
+      "Transmisor de nivel",
+      "Válvulas de control tipo globo",
+      "Válvulas de control tipo rotatoria",
+      "Válvulas de uso severo",
+    ],
+  },
+  {
+    nombre: "Mooney",
+    slug: "mooney",
+    productos: [
+      "Regulador Money Flowgrid",
+      "Slam shut regulador",
+      "Regulador Flow Max",
+      "Pilotos serie 20",
+      "Regulador FLEXFLO 900TE",
+    ],
+  },
+  {
+    nombre: "HP Valves",
+    slug: "hp-valves",
+    productos: [
+      "Isolation valves",
+      "Steam conditioning valves",
+      "Control valves",
+    ],
+  },
+  {
+    nombre: "Rotork",
+    slug: "rotork",
+    productos: [
+      "Electric actuators and control systems",
+      "Network control systems",
+      "Valve gear operators and accessories",
+      "Fluid power actuators and control systems",
+      "Instrumentation and control",
+    ],
+  },
+  {
+    nombre: "Nuovo Pignone Valves",
+    slug: "nuovo-pignone-valves",
+    productos: ["Información general"],
+  },
+];
 
-   "HP VALVES": [
-    "ISOLATION VALVES",
-    "STEAM CONDITIONING VALVES",
-    "CONTROL VALVES",
-  ],
+function crearSlug(texto: string) {
+  return texto
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+}
 
-    ROTORK: [
-    "ELECTRIC ACTUATORS AND CONTROL SYSTEMS",
-    "NETWORK CONTROL SYSTEMS",
-    "VALVE GEAR OPERATORS AND ACCESSORIES",
-    "FLUID POWER ACTUATORS AND CONTROL SYSTEMS",
-    "INSTRUMENTATION AND CONTROL",
-  ],
+function obtenerRutaProducto(marcaSlug: string, producto: string) {
+  const slug = crearSlug(producto);
 
-     "NUOVO PIGNONE VALVES": [
-    "INFORMACION GENERAL",
-    
-  ],
-  
-};
+  // Ajustes para conservar las rutas existentes
+  const ajustes: Record<string, string> = {
+    "mooney|regulador-flow-max": "regulador-flow-max",
+    "mooney|regulador-money-flowgrid": "regulador-money-flowgrid",
+  };
 
-const brands = Object.keys(productsByBrand);
+  const rutaSlug = ajustes[`${marcaSlug}|${slug}`] ?? slug;
 
-export default function Home() {
+  return `/productos/${marcaSlug}/${rutaSlug}`;
+}
+
+export default function ProductosPage() {
+  const [selectedBrand, setSelectedBrand] = useState("Ashcroft");
   const [menuOpen, setMenuOpen] = useState(false);
-  const [selectedBrand, setSelectedBrand] = useState("ASHCROFT");
+
+  const marcaSeleccionada =
+    marcas.find((marca) => marca.nombre === selectedBrand) ?? marcas[0];
 
   return (
     <main className="min-h-screen bg-white text-slate-900">
 
-      {/* ========================================================= */}
       {/* TOP BAR */}
-      {/* ========================================================= */}
-
       <div className="hidden bg-slate-950 text-white md:block">
-
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3 text-sm">
-
           <div className="flex gap-8">
-
-            <span>
-              📍 Villahermosa, Tabasco
-            </span>
-
-            <span>
-              ✉ contacto@orsupply.com
-            </span>
-
+            <span>📍 Villahermosa, Tabasco</span>
+            <span>✉ contacto@orsupply.com</span>
           </div>
-
-          
-
         </div>
-
       </div>
 
-
-      {/* ========================================================= */}
       {/* HEADER */}
-      {/* ========================================================= */}
-
       <header className="sticky top-0 z-50 border-b border-slate-200 bg-white">
-
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
 
           {/* LOGO */}
-
-          <a
-            href="/#inicio"
-            className="flex items-center"
-          >
-
+          <a href="/#inicio" className="flex items-center">
             <img
               src="/orsupply-logo.png"
               alt="Orsupply"
               className="h-16 w-auto object-contain"
             />
-
           </a>
 
-
-          {/* ===================================================== */}
           {/* DESKTOP MENU */}
-          {/* ===================================================== */}
-
           <nav className="hidden items-center gap-8 lg:flex">
-
-            {/* INICIO */}
 
             <a
               href="/#inicio"
@@ -140,9 +155,6 @@ export default function Home() {
               INICIO
             </a>
 
-
-            {/* NOSOTROS */}
-
             <a
               href="/nosotros"
               className="font-semibold transition hover:text-blue-600"
@@ -150,68 +162,30 @@ export default function Home() {
               NOSOTROS
             </a>
 
-
-            {/* ================================================= */}
-            {/* PRODUCTOS */}
-            {/* ================================================= */}
-
+            {/* PRODUCTOS - MEGA MENU */}
             <div className="group relative">
-
               <button
                 type="button"
-                className="
-                  flex
-                  items-center
-                  gap-2
-                  font-semibold
-                  transition
-                  hover:text-blue-600
-                "
+                className="flex items-center gap-2 font-semibold transition hover:text-blue-600"
               >
-
                 PRODUCTOS
-
-                <span className="text-xs">
-                  ▼
-                </span>
-
+                <span className="text-xs">▼</span>
               </button>
-
-
-              {/* MEGA MENU */}
 
               <div
                 className="
-                  invisible
-                  absolute
-                  left-1/2
-                  top-full
-                  w-[720px]
-                  -translate-x-1/2
-                  translate-y-3
-                  overflow-hidden
-                  rounded-b-lg
-                  border
-                  border-slate-200
-                  bg-white
-                  opacity-0
-                  shadow-2xl
-                  transition-all
-                  duration-200
-                  group-hover:visible
-                  group-hover:translate-y-0
+                  invisible absolute left-1/2 top-full
+                  w-[720px] -translate-x-1/2 translate-y-3
+                  overflow-hidden rounded-b-lg border border-slate-200
+                  bg-white opacity-0 shadow-2xl transition-all duration-200
+                  group-hover:visible group-hover:translate-y-0
                   group-hover:opacity-100
                 "
               >
-
                 <div className="grid grid-cols-[215px_1fr]">
 
-                  {/* =========================================== */}
-                  {/* LEFT - BRANDS */}
-                  {/* =========================================== */}
-
+                  {/* MARCAS */}
                   <div className="bg-slate-50 p-4">
-
                     <p className="px-3 text-xs font-bold uppercase tracking-widest text-blue-500">
                       PRODUCTOS
                     </p>
@@ -220,310 +194,59 @@ export default function Home() {
                       Nuestras marcas
                     </h3>
 
-
                     <div className="space-y-1">
-
-                      {brands.map((brand) => (
-
+                      {marcas.map((marca) => (
                         <button
-                          key={brand}
+                          key={marca.slug}
                           type="button"
-                          onMouseEnter={() => setSelectedBrand(brand)}
+                          onMouseEnter={() => setSelectedBrand(marca.nombre)}
                           className={`
-                            flex
-                            w-full
-                            items-center
-                            justify-between
-                            rounded-md
-                            px-3
-                            py-3
-                            text-left
-                            text-sm
-                            font-semibold
-                            transition
+                            flex w-full items-center justify-between
+                            rounded-md px-3 py-3 text-left text-sm
+                            font-semibold transition
                             ${
-                              selectedBrand === brand
+                              selectedBrand === marca.nombre
                                 ? "bg-blue-600 text-white"
                                 : "text-slate-700 hover:bg-blue-100 hover:text-blue-700"
                             }
                           `}
                         >
-
-                          <span>
-                            {brand}
-                          </span>
-
-                          <span className="text-base">
-                            →
-                          </span>
-
+                          <span>{marca.nombre}</span>
+                          <span className="text-base">→</span>
                         </button>
-
                       ))}
-
                     </div>
-
                   </div>
 
-
-                  {/* =========================================== */}
-                  {/* RIGHT - PRODUCTS */}
-                  {/* =========================================== */}
-
+                  {/* PRODUCTOS DE LA MARCA */}
                   <div className="bg-white p-7">
-
                     <p className="text-xs font-bold uppercase tracking-widest text-blue-500">
                       LÍNEA DE PRODUCTOS
                     </p>
 
-
                     <h3 className="mt-1 border-b border-slate-200 pb-5 text-xl font-black text-slate-900">
-                      {selectedBrand}
+                      {marcaSeleccionada.nombre}
                     </h3>
 
-
                     <div className="mt-6 grid grid-cols-2 gap-x-8 gap-y-5">
-
-                      {productsByBrand[
-                        selectedBrand as keyof typeof productsByBrand
-                      ].map((product) => {
-
-                        let href = "contacto";
-
-                        //ASHCROFT
-
-                        if (selectedBrand === "ASHCROFT") {
-
-                          if (product === "ACCESORIOS") {
-                            href = "/productos/ashcroft/accesorios";
-                          }
-
-                          if (product === "INSTRUMENTOS") {
-                            href = "/productos/ashcroft/instrumentos";
-                          }
-
-                          if (product === "INTERRUPTORES") {
-                            href = "/productos/ashcroft/interruptores";
-                          }
-
-                          if (product === "MANÓMETROS") {
-                            href = "/productos/ashcroft/manometros";
-                          }
-
-                          if (product === "SELLOS DE DIAFRAGMA") {
-                            href = "/productos/ashcroft/sellos-de-diafragma";
-                          }
-
-                          if (product === "TEMPERATURA") {
-                            href = "/productos/ashcroft/temperatura";
-                          }
-
-                          if (product === "TERMOPOZOS") {
-                            href = "/productos/ashcroft/termopozos";
-                          }
-                          if (product === "TRANSDUCTORES Y TRANSMISIONES") {
-
-                           href = "/productos/ashcroft/transductores-y-transmisiones";
-                           }
-
-                        }
-
-                        
-
-                        //becker
-
-                        if (selectedBrand === "BECKER"){
-
-                          if (product === "ACTUADORES TIPO PISTON"){
-                            href = "/productos/becker/actuadores-tipo-piston";
-                          }
-
-                          if (product === "ANTI-SURGE VALVES"){
-                           href = "/productos/becker/anti-surge-valves";
-                          }
-
-                          if (product === "EMERGENCY SHUTDOWN VALVE"){
-                           href = "/productos/becker/emergency-shutdown-valve";
-                          }
-
-                           if (product === "PILOTO REGULADOR DE VALVULA"){
-                           href = "/productos/becker/piloto-regulador-de-valvula";
-                          }
-
-                          if (product === "T-BALL CONTROL VALVES"){
-                           href = "/productos/becker/t-ball-control-valves";
-                          }
-
-                           if (product === "VALVE POSITIONERS"){
-                           href = "/productos/becker/valve-positioners";
-                          }
-
-                        }
-
-                         //consolidated
-
-                        if (selectedBrand === "CONSOLIDATED"){
-
-                          if (product === "ASME SECTION I PROTECCION DE CALDERAS"){
-                            href = "/productos/consolidated/asme-section-i-proteccion-de-calderas";
-                          }
-
-                          if (product === "ASME SECTION VIII RECIPIENTES SUJETOS A PRESION"){
-                           href = "/productos/consolidated/asme-section-viii-recipientes-sujetos-a-presion";
-                          }
-
-                          if (product === "OPERADAS CON PILOTO"){
-                           href = "/productos/consolidated/operadas-con-piloto";
-                          }
-
-
-                        }
-
-                         
-
-                          //masoneilan
-
-                        if (selectedBrand === "MASONEILAN"){
-
-                          if (product === "REDUCTORES DE PRESION"){
-                            href = "/productos/masoneilan/reductores-de-presion";
-                          }
-
-                          if (product === "TRANSMISOR DE NIVEL"){
-                           href = "/productos/masoneilan/transmisor-de-nivel";
-                          }
-
-                          if (product === "INSTRUMENTACION"){
-                           href = "/productos/masoneilan/instrumentacion";
-                          }
-
-                           if (product === "VALVULAS DE CONTROL TIPO GLOBO"){
-                           href = "/productos/masoneilan/valvulas-de-control-tipo-globo";
-                          }
-
-                           if (product === "VALVULAS DE CONTROL TIPO ROTATORIA"){
-                           href = "/productos/masoneilan/valvulas-de-control-tipo-rotatoria";
-                          }
-
-                           if (product === "VALVULAS DE USO SEVERO"){
-                           href = "/productos/masoneilan/valvulas-de-uso-severo";
-                          }
-
-
-                        }
-
-                           //mooney
-
-                        if (selectedBrand === "MOONEY"){
-
-                          if (product === "PILOTOS SERIE 20"){
-                            href = "/productos/mooney/pilotos-serie-20";
-                          }
-
-                          if (product === "REGULADOR FLEXFLO 900TE"){
-                           href = "/productos/mooney/regulador-flexflo-900te";
-                          }
-
-                          if (product === "REGULADOR FLOWMAX"){
-                           href = "/productos/mooney/regulador-flow-max";
-                          }
-
-                           if (product === "REGULADOR MONEY FLOWGRID"){
-                           href = "/productos/mooney/regulador-money-flowgrid";
-                          }
-
-                           if (product === "SLAM SHUT REGULADOR"){
-                           href = "/productos/mooney/slam-shut-regulador";
-                          }
-
-
-                        }
-
-                            //hp valves
-
-                        if (selectedBrand === "HP VALVES"){
-
-                          if (product === "CONTROL VALVES"){
-                            href = "/productos/hp-valves/control-valves";
-                          }
-
-                          if (product === "ISOLATION VALVES"){
-                           href = "/productos/hp-valves/isolation-valves";
-                          }
-
-                          if (product === "STEAM CONDITIONING VALVES"){
-                           href = "/productos/hp-valves/steam-conditioning-valves";
-                          }
-
-                        }
-
-                           //rotork
-
-                        if (selectedBrand === "ROTORK"){
-
-                          if (product === "ELECTRIC ACTUATORS AND CONTROL SYSTEMS"){
-                            href = "/productos/rotork/electric-actuators-and-control-systems";
-                          }
-
-                          if (product === "FLUID POWER ACTUATORS AND CONTROL SYSTEMS"){
-                           href = "/productos/rotork/fluid-power-actuators-and-control-systems";
-                          }
-
-                          if (product === "INSTRUMENTATION AND CONTROL"){
-                           href = "/productos/rotork/instrumentation-and-control";
-                          }
-
-                           if (product === "NETWORK CONTROL SYSTEMS"){
-                           href = "/productos/rotork/network-control-systems";
-                          }
-
-                            if (product === "VALVE GEAR OPERATORS AND ACCESSORIES"){
-                           href = "/productos/rotork/valve-gear-operators-and-accessories";
-                          }
-
-                        }
-
-                              //nuovo pignone valves
-
-                        if (selectedBrand === "NUOVO PIGNONE VALVES"){
-
-                          if (product === "INFORMACION GENERAL"){
-                            href = "/productos/nuovo-pignone-valves/informacion-general";
-                          }
-
-
-                        }
-
-
-
-                        return (
-
-                          <a
-                            key={product}
-                            href={href}
-                            className="text-sm font-semibold text-slate-600 transition hover:text-blue-600"
-                          >
-
-                            {product}
-
-                          </a>
-
-                        );
-
-                      })}
-
+                      {marcaSeleccionada.productos.map((producto) => (
+                        <a
+                          key={producto}
+                          href={obtenerRutaProducto(
+                            marcaSeleccionada.slug,
+                            producto
+                          )}
+                          className="text-sm font-semibold text-slate-600 transition hover:text-blue-600"
+                        >
+                          {producto}
+                        </a>
+                      ))}
                     </div>
-
                   </div>
 
                 </div>
-
               </div>
-
             </div>
-
-
-            {/* SERVICIOS */}
 
             <a
               href="/servicios"
@@ -532,65 +255,32 @@ export default function Home() {
               SERVICIOS
             </a>
 
-
-            
-
-
-            {/* CONTACTO */}
+           
 
             <a
               href="/contacto"
-              className="
-                rounded-md
-                bg-blue-600
-                px-5
-                py-3
-                font-bold
-                text-white
-                transition
-                hover:bg-blue-700
-              "
+              className="rounded-md bg-blue-600 px-5 py-3 font-bold text-white transition hover:bg-blue-700"
             >
               CONTACTO
             </a>
-
           </nav>
 
-
-          {/* ===================================================== */}
-          {/* MOBILE BUTTON */}
-          {/* ===================================================== */}
-
+          {/* BOTÓN MÓVIL */}
           <button
             type="button"
             onClick={() => setMenuOpen(!menuOpen)}
-            className="
-              rounded-md
-              border
-              border-slate-300
-              px-3
-              py-2
-              lg:hidden
-            "
+            className="rounded-md border border-slate-300 px-3 py-2 lg:hidden"
             aria-label="Abrir menú"
+            aria-expanded={menuOpen}
           >
-            ☰
+            {menuOpen ? "✕" : "☰"}
           </button>
-
         </div>
 
-
-        {/* ======================================================= */}
-        {/* MOBILE MENU */}
-        {/* ======================================================= */}
-
+        {/* MENÚ MÓVIL */}
         {menuOpen && (
-
-          <div className="border-t border-slate-200 bg-white px-6 py-5 lg:hidden">
-
+          <div className="max-h-[75vh] overflow-y-auto border-t border-slate-200 bg-white px-6 py-5 lg:hidden">
             <nav className="flex flex-col">
-
-              {/* INICIO */}
 
               <a
                 href="/#inicio"
@@ -600,9 +290,6 @@ export default function Home() {
                 INICIO
               </a>
 
-
-              {/* NOSOTROS */}
-
               <a
                 href="/nosotros"
                 onClick={() => setMenuOpen(false)}
@@ -611,955 +298,38 @@ export default function Home() {
                 NOSOTROS
               </a>
 
-
-              {/* ================================================= */}
-              {/* MOBILE PRODUCTS */}
-              {/* ================================================= */}
-
+              {/* PRODUCTOS MÓVIL */}
               <div className="border-b py-4">
-
                 <div className="mb-3 font-semibold">
                   PRODUCTOS
                 </div>
 
-
                 <div className="ml-3 flex flex-col">
+                  {marcas.map((marca) => (
+                    <div key={marca.slug} className="mb-3">
+                      <div className="px-4 py-2 text-sm font-bold text-blue-600">
+                        {marca.nombre.toUpperCase()}
+                      </div>
 
-                  {/* =========================================== */}
-                  {/* ASHCROFT */}
-                  {/* =========================================== */}
-
-                  <div className="mb-3">
-
-                    <div className="px-4 py-2 text-sm font-bold text-blue-600">
-                      ASHCROFT
+                      {marca.productos.map((producto) => (
+                        <a
+                          key={producto}
+                          href={obtenerRutaProducto(marca.slug, producto)}
+                          onClick={() => setMenuOpen(false)}
+                          className="
+                            block border-l-2 border-slate-200
+                            px-6 py-3 text-sm text-slate-600
+                            transition hover:border-blue-600
+                            hover:text-blue-600
+                          "
+                        >
+                          {producto.toUpperCase()}
+                        </a>
+                      ))}
                     </div>
-
-
-                    {/* ACCESORIOS */}
-
-                    <a
-                      href="/productos/ashcroft/accesorios"
-                      onClick={() => setMenuOpen(false)}
-                      className="
-                        block
-                        border-l-2
-                        border-slate-200
-                        px-6
-                        py-3
-                        text-sm
-                        text-slate-600
-                        transition
-                        hover:border-blue-600
-                        hover:text-blue-600
-                      "
-                    >
-                      ACCESORIOS
-                    </a>
-
-
-                    {/* INSTRUMENTOS */}
-
-                    <a
-                      href="/productos/ashcroft/instrumentos"
-                      onClick={() => setMenuOpen(false)}
-                      className="
-                        block
-                        border-l-2
-                        border-slate-200
-                        px-6
-                        py-3
-                        text-sm
-                        text-slate-600
-                        transition
-                        hover:border-blue-600
-                        hover:text-blue-600
-                      "
-                    >
-                      INSTRUMENTOS
-                    </a>
-
-
-                    {/* INTERRUPTORES */}
-
-                    <a
-                      href="/productos/ashcroft/interruptores"
-                      onClick={() => setMenuOpen(false)}
-                      className="
-                        block
-                        border-l-2
-                        border-slate-200
-                        px-6
-                        py-3
-                        text-sm
-                        text-slate-600
-                        transition
-                        hover:border-blue-600
-                        hover:text-blue-600
-                      "
-                    >
-                      INTERRUPTORES
-                    </a>
-
-
-                    {/* MANÓMETROS */}
-
-                    <a
-                      href="/productos/ashcroft/manometros"
-                      onClick={() => setMenuOpen(false)}
-                      className="
-                        block
-                        border-l-2
-                        border-slate-200
-                        px-6
-                        py-3
-                        text-sm
-                        text-slate-600
-                        transition
-                        hover:border-blue-600
-                        hover:text-blue-600
-                      "
-                    >
-                      MANÓMETROS
-                    </a>
-
-
-                    {/* SELLOS DE DIAFRAGMA */}
-
-                    <a
-                      href="/productos/ashcroft/sellos-de-diafragma"
-                      onClick={() => setMenuOpen(false)}
-                      className="
-                        block
-                        border-l-2
-                        border-slate-200
-                        px-6
-                        py-3
-                        text-sm
-                        text-slate-600
-                        transition
-                        hover:border-blue-600
-                        hover:text-blue-600
-                      "
-                    >
-                      SELLOS DE DIAFRAGMA
-                    </a>
-
-
-                    {/* TEMPERATURA */}
-
-                    <a
-                      href="/productos/ashcroft/temperatura"
-                      onClick={() => setMenuOpen(false)}
-                      className="
-                        block
-                        border-l-2
-                        border-slate-200
-                        px-6
-                        py-3
-                        text-sm
-                        text-slate-600
-                        transition
-                        hover:border-blue-600
-                        hover:text-blue-600
-                      "
-                    >
-                      TEMPERATURA
-                    </a>
-
-
-                    {/* TERMOPOZOS */}
-
-                    <a
-                      href="/productos/ashcroft/termopozos"
-                      onClick={() => setMenuOpen(false)}
-                      className="
-                        block
-                        border-l-2
-                        border-slate-200
-                        px-6
-                        py-3
-                        text-sm
-                        text-slate-600
-                        transition
-                        hover:border-blue-600
-                        hover:text-blue-600
-                      "
-                    >
-                      TERMOPOZOS
-                    </a>
-
-
-                    {/* TRANSDUCTORES */}
-
-                    <a
-                      href="/productos/ashcroft/transductores-y-transmisiones"
-                      onClick={() => setMenuOpen(false)}
-                      className="
-                        block
-                        border-l-2
-                        border-slate-200
-                        px-6
-                        py-3
-                        text-sm
-                        text-slate-600
-                        transition
-                        hover:border-blue-600
-                        hover:text-blue-600
-                      "
-                    >
-                      TRANSDUCTORES Y TRANSMISIONES
-                    </a>
-
-                   
-
-                        {/* =========================================== */}
-                  {/* BECKER */}
-                  {/* =========================================== */}
-
-                  <div className="mb-3">
-
-                    <div className="px-4 py-2 text-sm font-bold text-blue-600">
-                      BECKER
-                    </div>
-
-
-                    {/* ACTUADORES TIPO PISTON */}
-
-                    <a
-                      href="/productos/becker/actuadores-tipo-piston"
-                      onClick={() => setMenuOpen(false)}
-                      className="
-                        block
-                        border-l-2
-                        border-slate-200
-                        px-6
-                        py-3
-                        text-sm
-                        text-slate-600
-                        transition
-                        hover:border-blue-600
-                        hover:text-blue-600
-                      "
-                    >
-                      ACTUADORES TIPO PISTON
-                    </a>
-
-                    {/* PILOTO REGULADOR DE VALVULA */}
-
-                    <a
-                      href="/productos/becker/piloto-regulador-de-valvula"
-                      onClick={() => setMenuOpen(false)}
-                      className="
-                        block
-                        border-l-2
-                        border-slate-200
-                        px-6
-                        py-3
-                        text-sm
-                        text-slate-600
-                        transition
-                        hover:border-blue-600
-                        hover:text-blue-600
-                      "
-                    >
-                      PILOTO REGULADOR DE VALVULA
-                    </a>
-
-
-                    {/* ANTI SURGE VALVES */}
-
-                    <a
-                      href="/productos/becker/anti-surge-valves"
-                      onClick={() => setMenuOpen(false)}
-                      className="
-                        block
-                        border-l-2
-                        border-slate-200
-                        px-6
-                        py-3
-                        text-sm
-                        text-slate-600
-                        transition
-                        hover:border-blue-600
-                        hover:text-blue-600
-                      "
-                    >
-                      ANTI-SURGE VALVES
-                    </a>
-
-                      {/* EMERGENCY SHUTDOWN VALVE */}
-
-                    <a
-                      href="/productos/becker/emergency-shutdown-valve"
-                      onClick={() => setMenuOpen(false)}
-                      className="
-                        block
-                        border-l-2
-                        border-slate-200
-                        px-6
-                        py-3
-                        text-sm
-                        text-slate-600
-                        transition
-                        hover:border-blue-600
-                        hover:text-blue-600
-                      "
-                    >
-                      EMERGENCY SHUTDOWN VALVE
-                    </a>
-
-                     {/* T-BALL CONTROL VALVES */}
-
-                    <a
-                      href="/productos/becker/t-ball-control-valves"
-                      onClick={() => setMenuOpen(false)}
-                      className="
-                        block
-                        border-l-2
-                        border-slate-200
-                        px-6
-                        py-3
-                        text-sm
-                        text-slate-600
-                        transition
-                        hover:border-blue-600
-                        hover:text-blue-600
-                      "
-                    >
-                      T-BALL CONTROL VALVES
-                    </a>
-
-                     {/* VALVE POSITIONERS */}
-
-                    <a
-                      href="/productos/becker/valve-positioners"
-                      onClick={() => setMenuOpen(false)}
-                      className="
-                        block
-                        border-l-2
-                        border-slate-200
-                        px-6
-                        py-3
-                        text-sm
-                        text-slate-600
-                        transition
-                        hover:border-blue-600
-                        hover:text-blue-600
-                      "
-                    >
-                      VALVE POSITIONERS
-                    </a>
-                    </div>
-
-                         {/* =========================================== */}
-                  {/* CONSOLIDATED */}
-                  {/* =========================================== */}
-
-                  <div className="mb-3">
-
-                    <div className="px-4 py-2 text-sm font-bold text-blue-600">
-                      CONSOLIDATED
-                    </div>
-
-
-                    {/* ASME SECTION I PROTECCION DE CALDERAS */}
-
-                    <a
-                      href="/productos/consolidated/asme-section-i-proteccion-de-calderas"
-                      onClick={() => setMenuOpen(false)}
-                      className="
-                        block
-                        border-l-2
-                        border-slate-200
-                        px-6
-                        py-3
-                        text-sm
-                        text-slate-600
-                        transition
-                        hover:border-blue-600
-                        hover:text-blue-600
-                      "
-                    >
-                      ASME SECTION I PROTECCION DE CALDERAS
-                    </a>
-
-
-                    {/* ASME SECTION VIII RECIPIENTES SUJETOS A PRESION */}
-
-                    <a
-                      href="/productos/consolidated/asme-section-viii-recipientes-sujetos-a-presion"
-                      onClick={() => setMenuOpen(false)}
-                      className="
-                        block
-                        border-l-2
-                        border-slate-200
-                        px-6
-                        py-3
-                        text-sm
-                        text-slate-600
-                        transition
-                        hover:border-blue-600
-                        hover:text-blue-600
-                      "
-                    >
-                      ASME SECTION VIII RECIPIENTES SUJETOS A PRESION
-                    </a>
-
-                      {/* OPERADAS CON PILOTO */}
-
-                    <a
-                      href="/productos/consolidated/operadas-con-piloto"
-                      onClick={() => setMenuOpen(false)}
-                      className="
-                        block
-                        border-l-2
-                        border-slate-200
-                        px-6
-                        py-3
-                        text-sm
-                        text-slate-600
-                        transition
-                        hover:border-blue-600
-                        hover:text-blue-600
-                      "
-                    >
-                      OPERADAS CON PILOTO
-                    </a>
-                    </div>
-
-                              
-
-                                      {/* =========================================== */}
-                  {/* MASONEILAN */}
-                  {/* =========================================== */}
-
-                  <div className="mb-3">
-
-                    <div className="px-4 py-2 text-sm font-bold text-blue-600">
-                      MASONEILAN
-                    </div>
-
-
-                    {/* REDUCTORES DE PRESION */}
-
-                    <a
-                      href="/productos/masoneilan/reductores-de-presion"
-                      onClick={() => setMenuOpen(false)}
-                      className="
-                        block
-                        border-l-2
-                        border-slate-200
-                        px-6
-                        py-3
-                        text-sm
-                        text-slate-600
-                        transition
-                        hover:border-blue-600
-                        hover:text-blue-600
-                      "
-                    >
-                      REDUCTORES DE PRESION
-                    </a>
-
-
-                    {/* TRANSMISOR DE NIVEL */}
-
-                    <a
-                      href="/productos/masoneilan/transmisor-de-nivel"
-                      onClick={() => setMenuOpen(false)}
-                      className="
-                        block
-                        border-l-2
-                        border-slate-200
-                        px-6
-                        py-3
-                        text-sm
-                        text-slate-600
-                        transition
-                        hover:border-blue-600
-                        hover:text-blue-600
-                      "
-                    >
-                      TRANSMISOR DE NIVEL
-                    </a>
-
-                      {/* INSTRUMENTACION */}
-
-                    <a
-                      href="/productos/masoneilan/instrumentacion"
-                      onClick={() => setMenuOpen(false)}
-                      className="
-                        block
-                        border-l-2
-                        border-slate-200
-                        px-6
-                        py-3
-                        text-sm
-                        text-slate-600
-                        transition
-                        hover:border-blue-600
-                        hover:text-blue-600
-                      "
-                    >
-                      INSTRUMENTACION
-                    </a>
-
-                     {/* VALVULAS DE CONTROL TIPO GLOBO */}
-
-                    <a
-                      href="/productos/masoneilan/valvulas-de-control-tipo-globo"
-                      onClick={() => setMenuOpen(false)}
-                      className="
-                        block
-                        border-l-2
-                        border-slate-200
-                        px-6
-                        py-3
-                        text-sm
-                        text-slate-600
-                        transition
-                        hover:border-blue-600
-                        hover:text-blue-600
-                      "
-                    >
-                      VALVULAS DE CONTROL TIPO GLOBO
-                    </a>
-
-                     {/* VALVULAS DE CONTROL TIPO ROTATORIA */}
-
-                    <a
-                      href="/productos/masoneilan/valvulas-de-control-tipo-rotatoria"
-                      onClick={() => setMenuOpen(false)}
-                      className="
-                        block
-                        border-l-2
-                        border-slate-200
-                        px-6
-                        py-3
-                        text-sm
-                        text-slate-600
-                        transition
-                        hover:border-blue-600
-                        hover:text-blue-600
-                      "
-                    >
-                      VALVULAS DE CONTROL TIPO ROTATORIA
-                    </a>
-
-                      {/* VALVULAS DE USO SEVERO */}
-
-                    <a
-                      href="/productos/masoneilan/valvulas-de-uso-severo"
-                      onClick={() => setMenuOpen(false)}
-                      className="
-                        block
-                        border-l-2
-                        border-slate-200
-                        px-6
-                        py-3
-                        text-sm
-                        text-slate-600
-                        transition
-                        hover:border-blue-600
-                        hover:text-blue-600
-                      "
-                    >
-                      VALVULAS DE USO SEVERO
-                    </a>
-                    </div>
-
-                                         {/* =========================================== */}
-                  {/* MOONEY */}
-                  {/* =========================================== */}
-
-                  <div className="mb-3">
-
-                    <div className="px-4 py-2 text-sm font-bold text-blue-600">
-                      MOONEY
-                    </div>
-
-
-                    {/* PILOTOS SERIE 20 */}
-
-                    <a
-                      href="/productos/mooney/pilotos-serie-20"
-                      onClick={() => setMenuOpen(false)}
-                      className="
-                        block
-                        border-l-2
-                        border-slate-200
-                        px-6
-                        py-3
-                        text-sm
-                        text-slate-600
-                        transition
-                        hover:border-blue-600
-                        hover:text-blue-600
-                      "
-                    >
-                      PILOTOS SERIE 20
-                    </a>
-
-
-                    {/* REGULADOR FLEXFLO 900TE */}
-
-                    <a
-                      href="/productos/mooney/regulador-flexflo-900te"
-                      onClick={() => setMenuOpen(false)}
-                      className="
-                        block
-                        border-l-2
-                        border-slate-200
-                        px-6
-                        py-3
-                        text-sm
-                        text-slate-600
-                        transition
-                        hover:border-blue-600
-                        hover:text-blue-600
-                      "
-                    >
-                      REGULADOR FLEXFLO 900TE
-                    </a>
-
-                      {/* REGULADOR FLOW MAX */}
-
-                    <a
-                      href="/productos/mooney/regulador-flow-max"
-                      onClick={() => setMenuOpen(false)}
-                      className="
-                        block
-                        border-l-2
-                        border-slate-200
-                        px-6
-                        py-3
-                        text-sm
-                        text-slate-600
-                        transition
-                        hover:border-blue-600
-                        hover:text-blue-600
-                      "
-                    >
-                      REGULADOR FLOW MAX
-                    </a>
-
-                     {/* REGULADOR MONEY FLOWGRID */}
-
-                    <a
-                      href="/productos/mooney/regulador-money-flowgrid"
-                      onClick={() => setMenuOpen(false)}
-                      className="
-                        block
-                        border-l-2
-                        border-slate-200
-                        px-6
-                        py-3
-                        text-sm
-                        text-slate-600
-                        transition
-                        hover:border-blue-600
-                        hover:text-blue-600
-                      "
-                    >
-                      REGULADOR MONEY FLOWGRID
-                    </a>
-
-                     {/* SLAM SHUT REGULADOR */}
-
-                    <a
-                      href="/productos/mooney/slam-shut-regulador"
-                      onClick={() => setMenuOpen(false)}
-                      className="
-                        block
-                        border-l-2
-                        border-slate-200
-                        px-6
-                        py-3
-                        text-sm
-                        text-slate-600
-                        transition
-                        hover:border-blue-600
-                        hover:text-blue-600
-                      "
-                    >
-                      SLAM SHUT REGULADOR
-                    </a>
-
-                    
-                                         {/* =========================================== */}
-                  {/* HP VALVES */}
-                  {/* =========================================== */}
-
-                  <div className="mb-3">
-
-                    <div className="px-4 py-2 text-sm font-bold text-blue-600">
-                      HP VALVES
-                    </div>
-
-
-                    {/* CONTROL VALVES */}
-
-                    <a
-                      href="/productos/hp-valves/control-valves"
-                      onClick={() => setMenuOpen(false)}
-                      className="
-                        block
-                        border-l-2
-                        border-slate-200
-                        px-6
-                        py-3
-                        text-sm
-                        text-slate-600
-                        transition
-                        hover:border-blue-600
-                        hover:text-blue-600
-                      "
-                    >
-                      CONTROL VALVES
-                    </a>
-
-
-                    {/* ISOLATION VALVES */}
-
-                    <a
-                      href="/productos/hp-valves/isolation-valves"
-                      onClick={() => setMenuOpen(false)}
-                      className="
-                        block
-                        border-l-2
-                        border-slate-200
-                        px-6
-                        py-3
-                        text-sm
-                        text-slate-600
-                        transition
-                        hover:border-blue-600
-                        hover:text-blue-600
-                      "
-                    >
-                      ISOLATION VALVES
-                    </a>
-
-                      {/* STEAM CONDITIONING VALVES */}
-
-                    <a
-                      href="/productos/hp-valves/steam-conditioning-valves"
-                      onClick={() => setMenuOpen(false)}
-                      className="
-                        block
-                        border-l-2
-                        border-slate-200
-                        px-6
-                        py-3
-                        text-sm
-                        text-slate-600
-                        transition
-                        hover:border-blue-600
-                        hover:text-blue-600
-                      "
-                    >
-                      STEAM CONDITIONING VALVES
-                    </a>
-                    </div>
-
-                     {/* =========================================== */}
-                  {/* ROTORK */}
-                  {/* =========================================== */}
-
-                  <div className="mb-3">
-
-                    <div className="px-4 py-2 text-sm font-bold text-blue-600">
-                      ROTORK
-                    </div>
-
-
-                    {/* ELECTRIC ACTUATORS AND CONTROL SYSTEMS */}
-
-                    <a
-                      href="/productos/rotork/electric-actuators-and-control-systems"
-                      onClick={() => setMenuOpen(false)}
-                      className="
-                        block
-                        border-l-2
-                        border-slate-200
-                        px-6
-                        py-3
-                        text-sm
-                        text-slate-600
-                        transition
-                        hover:border-blue-600
-                        hover:text-blue-600
-                      "
-                    >
-                      ELECTRIC ACTUATORS AND CONTROL SYSTEMS
-                    </a>
-
-
-                    {/* FLUID POWER ACTUATORS AND CONTROL SYSTEMS */}
-
-                    <a
-                      href="/productos/rotork/fluid-power-actuators-and-control-systems"
-                      onClick={() => setMenuOpen(false)}
-                      className="
-                        block
-                        border-l-2
-                        border-slate-200
-                        px-6
-                        py-3
-                        text-sm
-                        text-slate-600
-                        transition
-                        hover:border-blue-600
-                        hover:text-blue-600
-                      "
-                    >
-                      FLUID POWER ACTUATORS AND CONTROL SYSTEMS
-                    </a>
-
-                      {/* INSTRUMENTATION AND CONTROL */}
-
-                    <a
-                      href="/productos/rotork/instrumentation-and-control"
-                      onClick={() => setMenuOpen(false)}
-                      className="
-                        block
-                        border-l-2
-                        border-slate-200
-                        px-6
-                        py-3
-                        text-sm
-                        text-slate-600
-                        transition
-                        hover:border-blue-600
-                        hover:text-blue-600
-                      "
-                    >
-                      INSTRUMENTATION AND CONTROL
-                    </a>
-
-                      {/* NETWORK CONTROL SYSTEMS */}
-
-                    <a
-                      href="/productos/rotork/network-control-systems"
-                      onClick={() => setMenuOpen(false)}
-                      className="
-                        block
-                        border-l-2
-                        border-slate-200
-                        px-6
-                        py-3
-                        text-sm
-                        text-slate-600
-                        transition
-                        hover:border-blue-600
-                        hover:text-blue-600
-                      "
-                    >
-                      NETWORK CONTROL SYSTEMS
-                    </a>
-
-                      {/* VALVE GEAR OPERATORS AND ACCESSORIES */}
-
-                    <a
-                      href="/productos/rotork/valve-gear-operators-and-accesories"
-                      onClick={() => setMenuOpen(false)}
-                      className="
-                        block
-                        border-l-2
-                        border-slate-200
-                        px-6
-                        py-3
-                        text-sm
-                        text-slate-600
-                        transition
-                        hover:border-blue-600
-                        hover:text-blue-600
-                      "
-                    >
-                      VALVE GEAR OPERATORS AND ACCESORIES
-                    </a>
-                    </div>
-
-
-                     {/* =========================================== */}
-                  {/* NUOVO PIGNONE VALVES */}
-                  {/* =========================================== */}
-
-                  <div className="mb-3">
-
-                    <div className="px-4 py-2 text-sm font-bold text-blue-600">
-                      NUOVO PIGNONE VALVES
-                    </div>
-
-
-                    {/* INFORMACION GENERAL */}
-
-                    <a
-                      href="/productos/nuovo-pignone-valves/informacion-general"
-                      onClick={() => setMenuOpen(false)}
-                      className="
-                        block
-                        border-l-2
-                        border-slate-200
-                        px-6
-                        py-3
-                        text-sm
-                        text-slate-600
-                        transition
-                        hover:border-blue-600
-                        hover:text-blue-600
-                      "
-                    >
-                      INFORMACION GENERAL
-                    </a>
-                    </div>
-
-
-
-
-                     
-                    
-                  </div>
-                  </div>
-
-
-                  {/* =========================================== */}
-                  {/* RESTO DE MARCAS */}
-                  {/* =========================================== */}
-
-                  {brands
-                    .filter((brand) => brand !== "ASHCROFT")
-                    .map((brand) => (
-
-                      <a
-                        key={brand}
-                        href="productos"
-                        onClick={() => setMenuOpen(false)}
-                        className="
-                          border-l-2
-                          border-slate-200
-                          px-4
-                          py-3
-                          text-sm
-                          font-semibold
-                          text-slate-600
-                          transition
-                          hover:border-blue-600
-                          hover:text-blue-600
-                        "
-                      >
-                        {brand}
-                      </a>
-
-                    ))}
-
+                  ))}
                 </div>
-
               </div>
-
-
-              {/* SERVICIOS */}
 
               <a
                 href="/servicios"
@@ -1569,35 +339,18 @@ export default function Home() {
                 SERVICIOS
               </a>
 
-
              
-
-
-              {/* CONTACTO */}
 
               <a
                 href="/contacto"
                 onClick={() => setMenuOpen(false)}
-                className="
-                  mt-4
-                  rounded-md
-                  bg-blue-600
-                  px-5
-                  py-3
-                  text-center
-                  font-bold
-                  text-white
-                "
+                className="mt-4 rounded-md bg-blue-600 px-5 py-3 text-center font-bold text-white"
               >
                 CONTACTO
               </a>
-
             </nav>
-
           </div>
-
         )}
-
       </header>
 
        {/* ====================================================== */}
