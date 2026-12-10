@@ -2,7 +2,7 @@
 "use client";
 
 import { useState } from "react";
-import { supabase } from "@/lib/supabase";
+import { Turnstile } from "@marsidev/react-turnstile";
 
 
 const marcas = [
@@ -118,6 +118,8 @@ export default function ProductosPage() {
   const [selectedBrand, setSelectedBrand] = useState("Ashcroft");
   const [menuOpen, setMenuOpen] = useState(false);
   const [enviando, setEnviando] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+const [captchaKey, setCaptchaKey] = useState(0);
 const [estado, setEstado] = useState<{
   tipo: "exito" | "error";
   mensaje: string;
@@ -127,26 +129,46 @@ async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
   event.preventDefault();
 
   setEstado(null);
+
+  if (!turnstileToken) {
+    setEstado({
+      tipo: "error",
+      mensaje: "Completa la verificación de seguridad antes de enviar.",
+    });
+    return;
+  }
+
   setEnviando(true);
 
   const form = event.currentTarget;
   const datos = new FormData(form);
 
   try {
-    const { error } = await supabase
-      .from("contact_messages")
-      .insert({
+    const response = await fetch("/api/contacto", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
         nombre: String(datos.get("nombre") ?? "").trim(),
         email: String(datos.get("email") ?? "").trim(),
         telefono: String(datos.get("telefono") ?? "").trim(),
         ciudad: String(datos.get("ciudad") ?? "").trim(),
         empresa: String(datos.get("empresa") ?? "").trim(),
         mensaje: String(datos.get("mensaje") ?? "").trim(),
-      });
+        turnstileToken,
+      }),
+    });
 
-    if (error) throw error;
+    const resultado = await response.json();
+
+    if (!response.ok) {
+      throw new Error(resultado.error || "No fue posible enviar el mensaje.");
+    }
 
     form.reset();
+    setTurnstileToken(null);
+    setCaptchaKey((actual) => actual + 1);
 
     setEstado({
       tipo: "exito",
@@ -155,9 +177,15 @@ async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
   } catch (error) {
     console.error("Error al enviar el mensaje:", error);
 
+    setTurnstileToken(null);
+    setCaptchaKey((actual) => actual + 1);
+
     setEstado({
       tipo: "error",
-      mensaje: "No fue posible enviar tu mensaje. Inténtalo nuevamente.",
+      mensaje:
+        error instanceof Error
+          ? error.message
+          : "No fue posible enviar tu mensaje. Inténtalo nuevamente.",
     });
   } finally {
     setEnviando(false);
@@ -611,10 +639,20 @@ async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
             Los campos marcados con * son obligatorios.
           </p>
 
+          <div className="space-y-2">
+  <Turnstile
+    key={captchaKey}
+    siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
+    onSuccess={(token) => setTurnstileToken(token)}
+    onExpire={() => setTurnstileToken(null)}
+    onError={() => setTurnstileToken(null)}
+  />
+</div>
+
           
 <button
   type="submit"
-  disabled={enviando}
+  disabled={enviando || !turnstileToken}
   className="w-full rounded-lg bg-blue-700 px-6 py-4 font-bold text-white transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-60 md:w-auto"
 >
   {enviando ? "Enviando..." : "Enviar mensaje →"}
