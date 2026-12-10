@@ -131,7 +131,7 @@ export default function Home() {
           {/* LOGO */}
 
           <a
-            href="#inicio"
+            href="/#inicio"
             className="flex items-center"
           >
 
@@ -553,14 +553,7 @@ export default function Home() {
             </a>
 
 
-            {/* CLIENTES */}
-
-            <a
-              href="/#clientes"
-              className="font-semibold transition hover:text-blue-600"
-            >
-              CLIENTES
-            </a>
+            
 
 
             {/* CONTACTO */}
@@ -1561,7 +1554,7 @@ export default function Home() {
 
                       <a
                         key={brand}
-                        href="#productos"
+                        href="productos"
                         onClick={() => setMenuOpen(false)}
                         className="
                           border-l-2
@@ -1597,15 +1590,7 @@ export default function Home() {
               </a>
 
 
-              {/* CLIENTES */}
-
-              <a
-                href="/#clientes"
-                onClick={() => setMenuOpen(false)}
-                className="border-b py-4 font-semibold"
-              >
-                CLIENTES
-              </a>
+              
 
 
               {/* CONTACTO */}
@@ -1673,19 +1658,14 @@ export default function Home() {
           SOLICITAR COTIZACIÓN →
         </a>
 
-       <button
-  type="button"
-  onClick={() => {
-    setProductosMenuOpen(true);
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  }}
-  className="rounded-lg bg-blue-600 px-7 py-4 text-sm font-bold text-white shadow-lg transition hover:bg-blue-700"
->
-  VER PRODUCTOS →
-</button>
+         <a
+          href="/productos"
+           className="rounded-lg bg-blue-600 px-7 py-4 text-sm font-bold text-white shadow-lg transition hover:bg-blue-700"
+        >
+          VER PRODUCTOS →
+        </a>
+
+      
       </div>
     </div>
   </div>
@@ -1698,6 +1678,9 @@ export default function Home() {
   <div className="mx-auto grid max-w-7xl gap-7 px-6 sm:grid-cols-2 lg:grid-cols-4">
 
     {[
+
+
+
       {
         icon: "◇",
         title: "Calidad",
@@ -1993,7 +1976,7 @@ export default function Home() {
                 </a>
 
                 <a
-                  href="/#productos"
+                  href="/productos"
                   className="hover:text-white transition"
                 >
                   Productos
@@ -2006,12 +1989,7 @@ export default function Home() {
                   Servicios
                 </a>
 
-                <a
-                  href="/#clientes"
-                  className="hover:text-white transition"
-                >
-                  Clientes
-                </a>
+                
 
                 <a
                   href="/contacto"

@@ -173,7 +173,7 @@ export default function Home() {
           {/* LOGO */}
 
           <a
-            href="#inicio"
+            href="/#inicio"
             className="flex items-center"
           >
 
@@ -594,14 +594,7 @@ export default function Home() {
             </a>
 
 
-            {/* CLIENTES */}
-
-            <a
-              href="/#clientes"
-              className="font-semibold transition hover:text-blue-600"
-            >
-              CLIENTES
-            </a>
+           
 
 
             {/* CONTACTO */}
@@ -1602,7 +1595,7 @@ export default function Home() {
 
                       <a
                         key={brand}
-                        href="#productos"
+                        href="productos"
                         onClick={() => setMenuOpen(false)}
                         className="
                           border-l-2
@@ -1638,15 +1631,7 @@ export default function Home() {
               </a>
 
 
-              {/* CLIENTES */}
-
-              <a
-                href="/#clientes"
-                onClick={() => setMenuOpen(false)}
-                className="border-b py-4 font-semibold"
-              >
-                CLIENTES
-              </a>
+              
 
 
               {/* CONTACTO */}
@@ -1866,7 +1851,7 @@ export default function Home() {
                 </a>
 
                 <a
-                  href="/#productos"
+                  href="/productos"
                   className="hover:text-white transition"
                 >
                   Productos
@@ -1879,12 +1864,7 @@ export default function Home() {
                   Servicios
                 </a>
 
-                <a
-                  href="/#clientes"
-                  className="hover:text-white transition"
-                >
-                  Clientes
-                </a>
+                
 
                 <a
                   href="/contacto"

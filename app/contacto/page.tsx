@@ -161,7 +161,7 @@ async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
           {/* LOGO */}
 
           <a
-            href="#inicio"
+            href="/#inicio"
             className="flex items-center"
           >
 
@@ -582,14 +582,7 @@ async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
             </a>
 
 
-            {/* CLIENTES */}
-
-            <a
-              href="/#clientes"
-              className="font-semibold transition hover:text-blue-600"
-            >
-              CLIENTES
-            </a>
+            
 
 
             {/* CONTACTO */}
@@ -1590,7 +1583,7 @@ async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
 
                       <a
                         key={brand}
-                        href="#productos"
+                        href="productos"
                         onClick={() => setMenuOpen(false)}
                         className="
                           border-l-2
@@ -1626,15 +1619,7 @@ async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
               </a>
 
 
-              {/* CLIENTES */}
-
-              <a
-                href="/#clientes"
-                onClick={() => setMenuOpen(false)}
-                className="border-b py-4 font-semibold"
-              >
-                CLIENTES
-              </a>
+              
 
 
               {/* CONTACTO */}
@@ -1944,7 +1929,7 @@ async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
                 </a>
 
                 <a
-                  href="/#productos"
+                  href="/productos"
                   className="hover:text-white transition"
                 >
                   Productos
@@ -1957,12 +1942,7 @@ async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
                   Servicios
                 </a>
 
-                <a
-                  href="/#clientes"
-                  className="hover:text-white transition"
-                >
-                  Clientes
-                </a>
+                
 
                 <a
                   href="/contacto"
