@@ -510,7 +510,7 @@ export default function ProductosPage() {
           PRODUCTOS
         </p>
         <h2 className="text-3xl font-extrabold text-slate-950 md:text-4xl">
-          Marcas que representamos
+          Marcas que comercializamos
         </h2>
       </div>
 

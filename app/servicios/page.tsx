@@ -482,13 +482,14 @@ export default function ProductosPage() {
 </section>
 
 
+
 {/* CATÁLOGO PDF */}
 
 <section className="bg-slate-100 py-12 md:py-20">
   <div className="mx-auto max-w-7xl px-4 sm:px-6">
-    <div className="grid min-w-0 items-center gap-8 overflow-hidden rounded-2xl bg-slate-950 p-4 text-white sm:p-6 md:grid-cols-2 md:gap-10 md:p-12">
-      
-      <div className="min-w-0">
+    <div className="grid items-center gap-10 rounded-2xl bg-slate-950 p-6 text-white md:grid-cols-2 md:p-12">
+
+      <div>
         <p className="mb-3 text-sm font-bold uppercase tracking-widest text-blue-400">
           Catálogo ORSUPPLY
         </p>
@@ -515,17 +516,19 @@ export default function ProductosPage() {
         </div>
       </div>
 
-      <div className="min-w-0 w-full overflow-hidden rounded-xl bg-white p-2 shadow-xl sm:p-3">
+      {/* VISOR PDF: SOLO TABLET Y ESCRITORIO */}
+      <div className="hidden overflow-hidden rounded-xl bg-white p-3 shadow-xl md:block">
         <iframe
-          src="/servicios/Servicios_orsupply.pdf#view=FitH"
+          src="/servicios/Servicios_orsupply.pdf"
           title="Catálogo general de servicios ORSUPPLY"
-          className="block h-[320px] w-full rounded-lg border-0 sm:h-[380px] md:h-[420px]"
+          className="h-[420px] w-full rounded-lg"
         />
       </div>
 
     </div>
   </div>
 </section>
+
 
 
 {/* CONTACTO */}
