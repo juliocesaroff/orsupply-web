@@ -127,7 +127,7 @@ export default function ProductosPage() {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3 text-sm">
           <div className="flex gap-8">
             <span>📍 Villahermosa, Tabasco</span>
-            <span>✉ contacto@orsupply.com</span>
+            <span>✉ contacto@orsupply.com.mx</span>
           </div>
         </div>
       </div>
@@ -975,7 +975,7 @@ El PAXL convierte la salida lineal giratoria del PAX1 en una salida lineal bidir
                 </p>
 
                 <p>
-                  contacto@orsupply.com
+                  contacto@orsupply.com.mx
                 </p>
 
               </div>

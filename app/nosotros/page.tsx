@@ -106,7 +106,7 @@ export default function Home() {
             </span>
 
             <span>
-              ✉ contacto@orsupply.com
+              ✉ contacto@orsupply.com.mx
             </span>
 
           </div>
@@ -924,7 +924,7 @@ export default function Home() {
                 </p>
 
                 <p>
-                  contacto@orsupply.com
+                  contacto@orsupply.com.mx
                 </p>
 
               </div>

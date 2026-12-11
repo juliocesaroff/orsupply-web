@@ -205,7 +205,7 @@ async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3 text-sm">
           <div className="flex gap-8">
             <span>📍 Villahermosa, Tabasco</span>
-            <span>✉ contacto@orsupply.com</span>
+            <span>✉ contacto@orsupply.com.mx</span>
           </div>
         </div>
       </div>
@@ -477,8 +477,8 @@ async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
             </div>
             <div>
               <h3 className="font-bold text-slate-900">Correo electrónico</h3>
-              <a href="mailto:contacto@orsupply.com" className="mt-1 text-slate-600 hover:text-blue-700">
-                contacto@orsupply.com
+              <a href="mailto:contacto@orsupply.com.mx" className="mt-1 text-slate-600 hover:text-blue-700">
+                contacto@orsupply.com.mx
               </a>
             </div>
           </div>
@@ -761,7 +761,7 @@ async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
                 </p>
 
                 <p>
-                  contacto@orsupply.com
+                  contacto@orsupply.com.mx
                 </p>
 
               </div>

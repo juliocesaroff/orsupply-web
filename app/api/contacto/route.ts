@@ -166,7 +166,7 @@ export async function POST(request: Request) {
 
         const { error: emailError } = await resend.emails.send({
           from: "ORSUPPLY Contacto <formularios@envios.orsupply.com.mx>",
-          to: ["contacto@orsupply.com.mx"],
+          to: ["contacto@orsupply.com.mx.mx"],
           replyTo: datosContacto.email,
           subject: "Nueva solicitud de contacto - ORSUPPLY",
           html: `
