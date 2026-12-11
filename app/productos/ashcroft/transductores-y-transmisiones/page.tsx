@@ -553,16 +553,23 @@ export default function ProductosPage() {
 
       </section>
 
-      {/* =====================================================
-          REGRESAR
-      ===================================================== */}
-      <section className="py-12">
+      {/* ====================================================== */}
+      {/* BACK TO PRODUCTS */}
+      {/* ====================================================== */}
 
-        <div className="mx-auto max-w-7xl px-4">
+      <section className="px-6 py-16">
+
+        <div className="mx-auto max-w-7xl text-center">
 
           <a
             href="/productos"
-            className="inline-flex items-center gap-2 text-blue-700 font-semibold hover:text-blue-900 transition"
+            className="
+              inline-block
+              font-bold
+              text-blue-600
+              transition
+              hover:text-blue-800
+            "
           >
             ← Regresar a productos
           </a>
@@ -570,6 +577,7 @@ export default function ProductosPage() {
         </div>
 
       </section>
+
 
       {/* =====================================================
           FOOTER
