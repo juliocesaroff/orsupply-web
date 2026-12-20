@@ -1,6 +1,5 @@
 
 import { NextResponse } from "next/server";
-import { createClient } from "@supabase/supabase-js";
 import { Resend } from "resend";
 
 // Evita que el contenido del formulario pueda insertar HTML en el correo.
@@ -74,11 +73,9 @@ export async function POST(request: Request) {
     }
 
     const secretKey = process.env.TURNSTILE_SECRET_KEY;
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
     const resendApiKey = process.env.RESEND_API_KEY;
 
-    if (!secretKey || !supabaseUrl || !supabaseKey) {
+    if (!secretKey || !resendApiKey) {
       console.error("Faltan variables de entorno del servidor.");
 
       return NextResponse.json(
@@ -101,6 +98,15 @@ export async function POST(request: Request) {
       }
     );
 
+    if (!verificationResponse.ok) {
+      console.error("No fue posible verificar Turnstile.");
+
+      return NextResponse.json(
+        { error: "No fue posible validar el CAPTCHA. Inténtalo nuevamente." },
+        { status: 502 }
+      );
+    }
+
     const verification = await verificationResponse.json();
 
     if (
@@ -115,14 +121,7 @@ export async function POST(request: Request) {
       );
     }
 
-    // Guardar el mensaje en Supabase
-    const supabase = createClient(supabaseUrl, supabaseKey, {
-      auth: {
-        autoRefreshToken: false,
-        persistSession: false,
-      },
-    });
-
+    // Preparar los datos del formulario
     const datosContacto = {
       nombre: nombre.trim(),
       email: email.trim(),
@@ -132,95 +131,76 @@ export async function POST(request: Request) {
       mensaje: mensaje.trim(),
     };
 
-    const { error } = await supabase
-      .from("contact_messages")
-      .insert(datosContacto);
+    // Escapar contenido para el correo
+    const nombreSeguro = escapeHtml(datosContacto.nombre);
+    const emailSeguro = escapeHtml(datosContacto.email);
+    const telefonoSeguro = escapeHtml(datosContacto.telefono);
+    const ciudadSegura = escapeHtml(datosContacto.ciudad);
+    const empresaSegura = escapeHtml(
+      datosContacto.empresa || "No especificada"
+    );
+    const mensajeSeguro = escapeHtml(datosContacto.mensaje).replace(
+      /\n/g,
+      "<br>"
+    );
 
-    if (error) {
-      console.error("Error al guardar mensaje:", error);
+    // Enviar directamente el formulario mediante Resend
+    const resend = new Resend(resendApiKey);
+
+    const { error: emailError } = await resend.emails.send({
+      from: "ORSUPPLY Contacto <formularios@envios.orsupply.com.mx>",
+      to: ["contacto@orsupply.com.mx"],
+      replyTo: datosContacto.email,
+      subject: "Nueva solicitud de contacto - ORSUPPLY",
+      html: `
+        <div style="font-family: Arial, sans-serif; color: #222; max-width: 600px; margin: auto;">
+          <h2 style="color: #1d3557;">Nueva solicitud de contacto</h2>
+          <p>Se ha recibido un nuevo mensaje desde el sitio web de ORSUPPLY.</p>
+
+          <table style="width: 100%; border-collapse: collapse;">
+            <tr>
+              <td style="padding: 10px; border-bottom: 1px solid #ddd;"><strong>Nombre:</strong></td>
+              <td style="padding: 10px; border-bottom: 1px solid #ddd;">${nombreSeguro}</td>
+            </tr>
+            <tr>
+              <td style="padding: 10px; border-bottom: 1px solid #ddd;"><strong>Correo:</strong></td>
+              <td style="padding: 10px; border-bottom: 1px solid #ddd;">${emailSeguro}</td>
+            </tr>
+            <tr>
+              <td style="padding: 10px; border-bottom: 1px solid #ddd;"><strong>Teléfono:</strong></td>
+              <td style="padding: 10px; border-bottom: 1px solid #ddd;">${telefonoSeguro}</td>
+            </tr>
+            <tr>
+              <td style="padding: 10px; border-bottom: 1px solid #ddd;"><strong>Ciudad:</strong></td>
+              <td style="padding: 10px; border-bottom: 1px solid #ddd;">${ciudadSegura}</td>
+            </tr>
+            <tr>
+              <td style="padding: 10px; border-bottom: 1px solid #ddd;"><strong>Empresa:</strong></td>
+              <td style="padding: 10px; border-bottom: 1px solid #ddd;">${empresaSegura}</td>
+            </tr>
+          </table>
+
+          <h3>Mensaje:</h3>
+          <p style="background: #f5f5f5; padding: 15px; border-radius: 5px;">${mensajeSeguro}</p>
+
+          <p style="font-size: 12px; color: #777;">
+            Mensaje recibido desde el formulario de contacto de ORSUPPLY.
+          </p>
+        </div>
+      `,
+    });
+
+    if (emailError) {
+      console.error("Error al enviar notificación con Resend:", emailError);
 
       return NextResponse.json(
-        { error: "No fue posible guardar tu mensaje." },
-        { status: 500 }
+        { error: "No fue posible enviar tu mensaje. Inténtalo nuevamente." },
+        { status: 502 }
       );
     }
 
-    // Enviar notificación por correo con Resend
-    let notificationSent = false;
-
-    if (resendApiKey) {
-      try {
-        const resend = new Resend(resendApiKey);
-
-        const nombreSeguro = escapeHtml(datosContacto.nombre);
-        const emailSeguro = escapeHtml(datosContacto.email);
-        const telefonoSeguro = escapeHtml(datosContacto.telefono);
-        const ciudadSegura = escapeHtml(datosContacto.ciudad);
-        const empresaSegura = escapeHtml(
-          datosContacto.empresa || "No especificada"
-        );
-        const mensajeSeguro = escapeHtml(datosContacto.mensaje).replace(
-          /\n/g,
-          "<br>"
-        );
-
-        const { error: emailError } = await resend.emails.send({
-          from: "ORSUPPLY Contacto <formularios@envios.orsupply.com.mx>",
-          to: ["contacto@orsupply.com.mx.mx"],
-          replyTo: datosContacto.email,
-          subject: "Nueva solicitud de contacto - ORSUPPLY",
-          html: `
-            <div style="font-family: Arial, sans-serif; color: #222; max-width: 600px; margin: auto;">
-              <h2 style="color: #1d3557;">Nueva solicitud de contacto</h2>
-              <p>Se ha recibido un nuevo mensaje desde el sitio web de ORSUPPLY.</p>
-
-              <table style="width: 100%; border-collapse: collapse;">
-                <tr>
-                  <td style="padding: 10px; border-bottom: 1px solid #ddd;"><strong>Nombre:</strong></td>
-                  <td style="padding: 10px; border-bottom: 1px solid #ddd;">${nombreSeguro}</td>
-                </tr>
-                <tr>
-                  <td style="padding: 10px; border-bottom: 1px solid #ddd;"><strong>Correo:</strong></td>
-                  <td style="padding: 10px; border-bottom: 1px solid #ddd;">${emailSeguro}</td>
-                </tr>
-                <tr>
-                  <td style="padding: 10px; border-bottom: 1px solid #ddd;"><strong>Teléfono:</strong></td>
-                  <td style="padding: 10px; border-bottom: 1px solid #ddd;">${telefonoSeguro}</td>
-                </tr>
-                <tr>
-                  <td style="padding: 10px; border-bottom: 1px solid #ddd;"><strong>Ciudad:</strong></td>
-                  <td style="padding: 10px; border-bottom: 1px solid #ddd;">${ciudadSegura}</td>
-                </tr>
-                <tr>
-                  <td style="padding: 10px; border-bottom: 1px solid #ddd;"><strong>Empresa:</strong></td>
-                  <td style="padding: 10px; border-bottom: 1px solid #ddd;">${empresaSegura}</td>
-                </tr>
-              </table>
-
-              <h3>Mensaje:</h3>
-              <p style="background: #f5f5f5; padding: 15px; border-radius: 5px;">${mensajeSeguro}</p>
-
-              <p style="font-size: 12px; color: #777;">Mensaje recibido desde el formulario de contacto de ORSUPPLY.</p>
-            </div>
-          `,
-        });
-
-        if (emailError) {
-          console.error("Error al enviar notificación con Resend:", emailError);
-        } else {
-          notificationSent = true;
-        }
-      } catch (emailError) {
-        console.error("No fue posible enviar el correo:", emailError);
-      }
-    } else {
-      console.error("Falta la variable de entorno RESEND_API_KEY.");
-    }
-
-    // El registro ya está guardado, aunque falle el correo.
     return NextResponse.json({
       success: true,
-      notificationSent,
     });
   } catch (error) {
     console.error("Error en endpoint de contacto:", error);
