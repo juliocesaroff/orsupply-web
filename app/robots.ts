@@ -1,4 +1,3 @@
-
 import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
@@ -7,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://orsupply.com.mx/sitemap.xml",
-    host: "https://orsupply.com.mx",
+    sitemap: "https://www.orsupply.com.mx/sitemap.xml",
+    host: "https://www.orsupply.com.mx",
   };
 }
