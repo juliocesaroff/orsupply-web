@@ -1,7 +1,7 @@
 
 import type { MetadataRoute } from "next";
 
-const BASE_URL = "https://orsupply.com.mx";
+const BASE_URL = "https://www.orsupply.com.mx";
 
 const rutas = [
   "/",
